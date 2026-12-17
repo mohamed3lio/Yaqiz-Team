@@ -102,7 +102,7 @@ main{position:relative;z-index:2}
   box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent);transition:box-shadow .4s,transform .4s}
 .name:hover .dot{box-shadow:0 0 18px 4px color-mix(in srgb,var(--c) 55%,transparent);transform:scale(1.25)}
 .name .txt{flex:1;min-width:0}
-.name .nm{display:block;font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,5.6vw,2.65rem);
+.name .nm{display:block;font-family:var(--display);font-weight:400;font-size:clamp(1.62rem,7.2vw,2.65rem);
   line-height:1.3;letter-spacing:.01em;transition:color .3s,text-shadow .4s}
 .name:hover .nm{color:color-mix(in srgb,var(--c) 72%,var(--pearl));text-shadow:0 0 26px color-mix(in srgb,var(--c) 32%,transparent)}
 .name .role{display:block;font-size:clamp(.72rem,2.9vw,.86rem);color:var(--faint);margin-top:2px;
@@ -279,7 +279,11 @@ a.coord:hover .who{color:var(--c)}
 @media (min-width:820px){
   .m-hero{padding-top:calc(var(--top) + 26px)}
   .tabs{justify-content:flex-start}
-  .home{padding-top:calc(var(--top) + 9vh)}
+  .home{padding-top:calc(var(--top) + 2vh);padding-bottom:4vh}
+  .name{padding:8px 6px}
+  .name .nm{font-size:2.05rem}
+  .name .role{font-size:.78rem}
+  .hint{margin-top:12px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
