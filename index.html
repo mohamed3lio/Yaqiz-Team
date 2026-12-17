@@ -279,11 +279,21 @@ a.coord:hover .who{color:var(--c)}
 @media (min-width:820px){
   .m-hero{padding-top:calc(var(--top) + 26px)}
   .tabs{justify-content:flex-start}
-  .home{padding-top:calc(var(--top) + 2vh);padding-bottom:4vh}
-  .name{padding:8px 6px}
-  .name .nm{font-size:2.05rem}
-  .name .role{font-size:.78rem}
-  .hint{margin-top:12px}
+  .home{padding-top:calc(var(--top) + 1.5vh);padding-bottom:3vh}
+  .name{padding:6px 6px}
+  .name .nm{font-size:1.92rem}
+  .name .role{font-size:.76rem}
+  .hint{margin-top:10px}
+}
+@media (max-width:819px){
+  .home{padding:calc(var(--top) + 1.5vh) 16px 3vh}
+  .name{padding:7px 2px}
+  .name .nm{font-size:clamp(1.6rem,7.4vw,2rem)}
+  .name .role{font-size:.68rem;margin-top:1px}
+  .hint{margin-top:10px;font-size:.7rem}
+}
+@media (hover:none){
+  .name .arrow{opacity:.28;transform:none;width:20px;height:20px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
