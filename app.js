@@ -75,6 +75,14 @@
   }
 
   /* ---------- member ---------- */
+  function bindTabs(m){
+    app.querySelectorAll('.tab').forEach(function(b){
+      if(b.dataset.bound) return;
+      b.dataset.bound = '1';
+      b.addEventListener('click', function(){ go('#/' + m.id + '/' + b.dataset.tab); });
+    });
+  }
+
   function renderMember(m, tabId, opts){
     document.body.classList.add('in-member');
     document.documentElement.style.setProperty('--c', m.color);
@@ -109,9 +117,7 @@
 
     app.innerHTML = html;
     app.querySelector('.member').classList.add('page-in');
-    app.querySelectorAll('.tab').forEach(function(b){
-      b.addEventListener('click', function(){ go('#/' + m.id + '/' + b.dataset.tab); });
-    });
+    bindTabs(m);
     renderPanel(m, tab, opts && opts.anchor);
     if(!opts || !opts.keepScroll) window.scrollTo(0,0);
   }
@@ -291,6 +297,7 @@
 
     var open = document.querySelector('.member');
     if(open && open.dataset.id === m.id){
+      bindTabs(m);
       renderPanel(m, tab);                       // نفس الصفحة: بدّل التاب في مكانه
       var tabs = document.querySelector('.tabs');
       if(tabs && tabs.getBoundingClientRect().top < 0){
