@@ -196,10 +196,10 @@ ol.steps li small{display:block;color:var(--faint);font-size:.78rem;margin-top:2
 .prob b{display:block;color:#FFD9D2;font-size:.86rem;font-weight:500;margin-bottom:3px}
 .prob span{font-size:.84rem;color:var(--muted);line-height:1.9}
 .coords{display:grid;gap:8px}
-.co{border:1px solid var(--line-soft);border-radius:12px;padding:11px 14px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;background:rgba(7,26,29,.4)}
+.co{border:1px solid var(--line-soft);border-radius:12px;padding:11px 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline;background:rgba(7,26,29,.4)}
 .co .nm{font-size:.86rem;color:var(--amber-text);border-bottom:1px dashed color-mix(in srgb,var(--amber) 40%,transparent);cursor:pointer;transition:.2s}
 .co .nm:hover{color:var(--moon)}
-.co span{font-size:.83rem;color:var(--muted);line-height:1.8;flex:1;min-width:180px}
+.co span{font-size:.83rem;color:var(--muted);line-height:1.85}
 .nums{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 .num{border:1px solid var(--line-soft);border-radius:12px;padding:11px 13px;background:rgba(12,36,40,.5)}
 .num b{display:block;font-size:1.02rem;color:var(--amber-text);font-variant-numeric:tabular-nums;line-height:1.4}
@@ -219,6 +219,7 @@ ol.steps li small{display:block;color:var(--faint);font-size:.78rem;margin-top:2
   .p-foot .who{width:100%;text-align:start;margin:0}
   .panel{border-radius:18px}
   .card{min-height:auto}
+  .co{grid-template-columns:1fr;gap:2px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s!important;transition-duration:.001s!important}
@@ -277,7 +278,7 @@ ol.steps li small{display:block;color:var(--faint);font-size:.78rem;margin-top:2
   <div class="grid" id="grid"></div>
 
   <div class="note" id="how">
-    <b>قبل ما تقرا:</b> كل اللي مكتوب هنا نظري وتصميمات وكود اتنفذ فعلاً من غير ما القطع تبقى موجودة، والأسعار من مقايسة ١٠ ديسمبر تقديرية ومحتاجة عرض سعر مكتوب من المورد. العربية نفسها لسه ما اتجمعتش، فأي رقم بيتحسب بيتأكد تاني على القطع الحقيقية يوم التركيب.
+    <b>قبل ما تقرا:</b> كل اللي مكتوب هنا نظري وتصميمات وكود اتنفذ فعلاً من غير ما القطع تبقى موجودة، والأسعار من مقايسة ١٠ ديسمبر تقديرية ومحتاجة عرض سعر مكتوب من المورد. العربية نفسها لسه ما اتجمعتش، فأي رقم بيتحسب بيتأكد تاني على القطع الحقيقية يوم التركيب. الإجمالي في المقايسة ٦٨٬٦٦٣ جنيه قطع ومكونات، و٨٣٬٦٦٣ شامل المصنعية والاحتياطي.
   </div>
 </main>
 
