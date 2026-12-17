@@ -175,6 +175,10 @@ main{position:relative;z-index:2}
 .navbtn:hover{color:var(--pearl);border-color:var(--line)}
 .navbtn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .p-foot .who{margin-inline-start:auto;font-size:.74rem;color:var(--faint);text-align:end;line-height:1.7}
+.copy{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.78rem;color:var(--amber-text);transition:.25s;white-space:nowrap}
+.copy:hover{background:rgba(255,179,0,.1);color:var(--moon)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:95;background:linear-gradient(180deg,var(--amber-soft),var(--amber));color:#1B1408;font-size:.82rem;font-weight:600;padding:10px 20px;border-radius:999px;box-shadow:0 14px 40px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s,transform .35s var(--spring)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* panes content */
 .h{font-family:var(--display);font-size:1.15rem;font-weight:400;color:var(--pearl);margin:22px 0 10px;display:flex;align-items:center;gap:10px}
@@ -302,10 +306,13 @@ ol.steps li small{display:block;color:var(--faint);font-size:.78rem;margin-top:2
     <div class="p-foot">
       <button class="navbtn" id="prevBtn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span id="prevName"></span></button>
       <button class="navbtn" id="nextBtn"><span id="nextName"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+      <button class="copy" id="copyBtn" type="button">انسخ لينك الصفحة</button>
       <div class="who" id="ovWho"></div>
     </div>
   </article>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">اللينك اتنسخ، ابعتهوله</div>
 
 <footer class="foot">
   <b>يَقِظ · YAQIZ EV</b>
@@ -883,6 +890,27 @@ const MEMBERS = [
     if(go && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openMember(go.dataset.goto); return; }
     if(e.key === 'ArrowLeft' && current>=0){ openMember(MEMBERS[(current+1)%MEMBERS.length].id); }
     if(e.key === 'ArrowRight' && current>=0){ openMember(MEMBERS[(current-1+MEMBERS.length)%MEMBERS.length].id); }
+  });
+  function toast(msg){
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('on');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(()=> t.classList.remove('on'), 2200);
+  }
+  $('#copyBtn').addEventListener('click', async ()=>{
+    const url = location.href;
+    try{
+      await navigator.clipboard.writeText(url);
+      toast('اللينك اتنسخ، ابعتهوله');
+    }catch(err){
+      const ta = document.createElement('textarea');
+      ta.value = url; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); toast('اللينك اتنسخ، ابعتهوله'); }
+      catch(e2){ toast('انسخ اللينك من فوق: ' + url); }
+      ta.remove();
+    }
   });
   $('#prevBtn').addEventListener('click', ()=> openMember(MEMBERS[(current-1+MEMBERS.length)%MEMBERS.length].id));
   $('#nextBtn').addEventListener('click', ()=> openMember(MEMBERS[(current+1)%MEMBERS.length].id));
