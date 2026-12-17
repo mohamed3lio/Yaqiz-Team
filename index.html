@@ -3,934 +3,308 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>فريق يَقِظ · مين بيعمل إيه</title>
-<meta name="description" content="فريق مشروع يَقِظ: تسعة أعضاء، كل واحد له صفحة فيها شغله خطوة بخطوة، لو حصلت مشكلة يعمل إيه، ومع مين بيتنسق.">
+<title>YAQIZ EV</title>
 <meta name="theme-color" content="#071A1D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --amber:#FFB300; --amber-soft:#FFE082; --amber-deep:#FF8F00; --moon:#FFF8E1;
-  --red:#E2553F; --jade:#7CCFB0; --violet:#C9A2FF;
-  --night:#071A1D; --night-2:#0C2428; --night-3:#123236;
-  --pearl:#F2F6F5;
-  --muted:color-mix(in srgb, var(--pearl) 64%, var(--night));
-  --faint:color-mix(in srgb, var(--pearl) 40%, var(--night));
-  --amber-text:color-mix(in srgb, var(--amber-soft) 86%, var(--pearl));
-  --line:color-mix(in srgb, var(--amber) 24%, transparent);
-  --line-soft:color-mix(in srgb, var(--pearl) 12%, transparent);
-  --plate:color-mix(in srgb, var(--night) 74%, transparent);
-  --plate-solid:color-mix(in srgb, var(--night) 94%, var(--amber) 6%);
-  --display:'Amiri', Georgia, serif;
-  --ui:'IBM Plex Sans Arabic', system-ui, sans-serif;
-  --bar:64px;
+  --amber:#FFB300; --amber-soft:#FFE082; --amber-deep:#FF8F00;
+  --night:#050F12; --night-2:#0A1D21; --night-3:#0F2A2F;
+  --pearl:#EEF4F3; --muted:#9DB3B3; --faint:#6A8486;
+  --line:rgba(255,179,0,.22); --line-soft:rgba(238,244,243,.10);
+  --c:#FFB300;
+  --display:'Amiri',Georgia,serif;
+  --ui:'IBM Plex Sans Arabic',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
   --ease:cubic-bezier(.19,.86,.22,1);
-  --spring:cubic-bezier(.34,1.32,.52,1);
+  --spring:cubic-bezier(.34,1.28,.52,1);
+  --top:58px;
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 18px);background:var(--night)}
-body{background:var(--night);color:var(--pearl);font-family:var(--ui);font-weight:400;font-size:16px;line-height:1.85;overflow-x:clip;min-height:100vh;-webkit-font-smoothing:antialiased;letter-spacing:normal}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--night);scroll-behavior:smooth}
+body{background:var(--night);color:var(--pearl);font-family:var(--ui);font-weight:400;font-size:16px;line-height:1.8;
+  overflow-x:hidden;min-height:100dvh;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--amber-soft);outline-offset:3px;border-radius:6px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:focus-visible{outline:2px solid var(--amber-soft);outline-offset:3px;border-radius:8px}
+::selection{background:rgba(255,179,0,.28)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* ---------- cinematic background ---------- */
+/* ============ background ============ */
 .bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
-  background:
-    radial-gradient(120% 70% at 50% -10%, #2B2523 0%, #0C2026 44%, #050E14 100%);
-}
-.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 40%, transparent 30%, rgba(3,10,14,.55) 100%)}
-.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.42;will-change:transform}
-.b1{width:46vw;height:46vw;min-width:320px;min-height:320px;top:-8vw;right:-6vw;background:radial-gradient(circle,rgba(255,179,0,.55),rgba(255,143,0,.06) 65%,transparent 72%);animation:drift1 34s ease-in-out infinite alternate}
-.b2{width:38vw;height:38vw;min-width:260px;min-height:260px;bottom:4vh;left:-8vw;background:radial-gradient(circle,rgba(124,207,176,.34),transparent 68%);animation:drift2 42s ease-in-out infinite alternate}
-.b3{width:26vw;height:26vw;min-width:200px;min-height:200px;top:44%;left:38%;background:radial-gradient(circle,rgba(255,224,130,.18),transparent 70%);animation:drift3 50s ease-in-out infinite alternate}
-@keyframes drift1{to{transform:translate3d(-4vw,5vh,0) scale(1.12)}}
-@keyframes drift2{to{transform:translate3d(5vw,-6vh,0) scale(1.08)}}
-@keyframes drift3{to{transform:translate3d(-6vw,-4vh,0) scale(.92)}}
-.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+  background:radial-gradient(130% 80% at 50% -20%,#20302F 0%,#0A2026 42%,#040B0F 100%)}
+.bg::after{content:"";position:absolute;inset:0;background:radial-gradient(85% 65% at 50% 35%,transparent 25%,rgba(2,8,11,.62) 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.4;will-change:transform}
+.b1{width:52vw;height:52vw;min-width:340px;min-height:340px;top:-14vw;right:-10vw;
+  background:radial-gradient(circle,rgba(255,179,0,.5),rgba(255,143,0,.05) 66%,transparent 74%);
+  animation:drift1 30s ease-in-out infinite alternate}
+.b2{width:44vw;height:44vw;min-width:280px;min-height:280px;bottom:-6vh;left:-12vw;
+  background:radial-gradient(circle,rgba(124,207,176,.26),transparent 70%);
+  animation:drift2 38s ease-in-out infinite alternate}
+.b3{width:30vw;height:30vw;min-width:200px;min-height:200px;top:42%;left:40%;
+  background:radial-gradient(circle,rgba(201,162,255,.18),transparent 72%);
+  animation:drift3 46s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate3d(-5vw,6vh,0) scale(1.12)}}
+@keyframes drift2{to{transform:translate3d(6vw,-7vh,0) scale(1.1)}}
+@keyframes drift3{to{transform:translate3d(-7vw,-5vh,0) scale(.9)}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.045;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='150' height='150' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glow{position:fixed;z-index:1;pointer-events:none;width:520px;height:520px;border-radius:50%;
+  left:var(--gx,50%);top:var(--gy,50%);transform:translate(-50%,-50%);
+  background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent),transparent 62%);
+  filter:blur(30px);opacity:0;transition:opacity .6s var(--ease)}
+body.has-pointer .glow{opacity:.75}
 
-/* ---------- loader ---------- */
-#loader{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:var(--night);transition:opacity .9s var(--ease),visibility 0s linear .9s}
-#loader.done{opacity:0;visibility:hidden}
-.ld{display:grid;justify-items:center;gap:16px;text-align:center}
-.ld-lantern{width:46px;height:58px;position:relative}
-.ld-lantern::before{content:"";position:absolute;inset:8px 4px 6px;border-radius:50%;background:radial-gradient(circle at 50% 60%, var(--moon) 0%, var(--amber) 34%, var(--amber-deep) 70%, transparent 100%);box-shadow:0 0 34px rgba(255,179,0,.5);animation:ldBob 2.4s ease-in-out infinite}
-.ld-lantern::after{content:"";position:absolute;left:50%;top:0;width:1px;height:10px;background:var(--amber-soft);opacity:.6}
-.ld p{font-family:var(--display);font-size:1.35rem;color:var(--pearl)}
-.ld small{font-size:.7rem;letter-spacing:.2em;color:var(--faint)}
-@keyframes ldBob{50%{transform:translateY(-4px) scale(1.03)}}
+/* ============ top bar: logo only ============ */
+.top{position:fixed;top:0;left:0;right:0;height:var(--top);z-index:50;display:flex;align-items:center;
+  padding:0 clamp(14px,3.4vw,34px);padding-top:env(safe-area-inset-top);
+  background:linear-gradient(180deg,rgba(4,11,15,.9),rgba(4,11,15,.35) 65%,transparent);
+  transition:background .4s,backdrop-filter .4s}
+.top.stuck{background:rgba(4,11,15,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 var(--line-soft)}
+.logo{display:inline-flex;align-items:baseline;gap:.42em;font-family:var(--display);font-size:1.16rem;
+  letter-spacing:.06em;line-height:1;padding:6px 2px}
+.logo b{font-weight:400;color:var(--pearl)}
+.logo i{font-style:normal;font-weight:700;color:var(--amber);
+  text-shadow:0 0 18px rgba(255,179,0,.55);letter-spacing:.1em;font-size:.92em}
+.logo::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);
+  box-shadow:0 0 12px 2px rgba(255,179,0,.6);margin-inline-end:.5em;align-self:center;
+  animation:pulseDot 2.8s ease-in-out infinite}
+@keyframes pulseDot{50%{opacity:.35;transform:scale(.7)}}
+.top .spacer{flex:1}
+.copy-link{display:none;align-items:center;gap:7px;font-size:.76rem;color:var(--muted);
+  border:1px solid var(--line-soft);border-radius:999px;padding:7px 13px;transition:.25s}
+.copy-link svg{width:13px;height:13px}
+.copy-link:hover{color:var(--pearl);border-color:var(--line);background:rgba(255,179,0,.08)}
+body.in-member .copy-link{display:inline-flex}
 
-/* ---------- bar ---------- */
-.bar{position:fixed;top:0;left:0;right:0;height:var(--bar);z-index:40;display:flex;align-items:center;gap:18px;
-  padding:0 clamp(14px,3vw,40px);
-  background:linear-gradient(180deg,rgba(7,26,29,.92),rgba(7,26,29,.55) 60%,transparent);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
-  border-bottom:1px solid transparent;transition:border-color .4s,background .4s}
-.bar.stuck{border-bottom-color:var(--line-soft);background:rgba(7,26,29,.92)}
-.brand{display:flex;align-items:center;gap:11px;flex:0 0 auto}
-.brand svg{width:20px;height:26px;flex:0 0 auto;filter:drop-shadow(0 0 8px rgba(255,179,0,.5))}
-.brand b{font-family:var(--display);font-weight:400;font-size:1.3rem;line-height:1.1;display:block}
-.brand span{display:block;font-size:.6rem;letter-spacing:.16em;color:var(--faint);margin-top:2px}
-.nav{display:flex;gap:4px;margin-inline-start:auto;align-items:center}
-.nav a{padding:8px 12px;font-size:.82rem;color:var(--muted);border-radius:999px;transition:color .25s,background .25s}
-.nav a:hover{color:var(--pearl);background:rgba(255,179,0,.08)}
-@media (max-width:640px){.nav a:nth-child(n+3){display:none}}
-
-/* ---------- hero ---------- */
+/* ============ home: names only ============ */
 main{position:relative;z-index:2}
-.hero{padding:calc(var(--bar) + 8vh) clamp(16px,4vw,40px) 8vh;max-width:1180px;margin:0 auto;display:grid;gap:26px}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;letter-spacing:.14em;color:var(--amber-text);text-transform:uppercase}
-.eyebrow::before{content:"";width:26px;height:1px;background:linear-gradient(90deg,transparent,var(--amber))}
-.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(2.6rem,7vw,5.4rem);line-height:1.25;text-shadow:0 6px 44px rgba(0,0,0,.6)}
-.hero h1 em{font-style:normal;color:var(--amber-soft);display:block;font-size:.5em;line-height:1.5;margin-top:.1em}
-.lede{max-width:58ch;color:#EAF1F0;font-size:clamp(1rem,1.6vw,1.12rem);line-height:2;text-shadow:0 1px 10px rgba(3,10,14,.7)}
-.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.stat{border:1px solid var(--line-soft);background:rgba(7,26,29,.5);border-radius:14px;padding:10px 16px;min-width:104px;transition:border-color .3s,transform .4s var(--spring)}
-.stat:hover{border-color:var(--line);transform:translateY(-2px)}
-.stat b{display:block;font-family:var(--display);font-size:1.5rem;color:var(--amber-text);line-height:1.2}
-.stat small{font-size:.72rem;color:var(--faint)}
+.home{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;
+  padding:calc(var(--top) + 5vh) clamp(16px,5vw,48px) 12vh}
+.names{list-style:none;width:min(760px,100%);margin:0 auto;counter-reset:n}
+.names li{opacity:0;animation:nameIn .85s var(--ease) forwards;animation-delay:calc(var(--i) * 62ms)}
+@keyframes nameIn{from{opacity:0;transform:translateY(22px) scale(.985);filter:blur(6px)}
+  to{opacity:1;transform:none;filter:none}}
+.name{position:relative;display:flex;align-items:center;gap:clamp(12px,2.6vw,26px);
+  padding:clamp(13px,2.4vh,20px) 4px;border-top:1px solid var(--line-soft);
+  transition:padding .45s var(--ease),color .3s}
+.names li:last-child .name{border-bottom:1px solid var(--line-soft)}
+.name::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:14px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--c) 16%,transparent),transparent 70%);
+  opacity:0;transform:scaleX(.94);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.name:hover::before,.name:focus-visible::before{opacity:1;transform:none}
+.name:hover,.name:focus-visible{padding-inline-start:clamp(10px,2vw,20px)}
+.name .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:0 0 auto;
+  box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent);transition:box-shadow .4s,transform .4s}
+.name:hover .dot{box-shadow:0 0 18px 4px color-mix(in srgb,var(--c) 55%,transparent);transform:scale(1.25)}
+.name .txt{flex:1;min-width:0}
+.name .nm{display:block;font-family:var(--display);font-weight:400;font-size:clamp(1.55rem,6.4vw,3.05rem);
+  line-height:1.25;letter-spacing:.01em;transition:color .3s,text-shadow .4s}
+.name:hover .nm{color:color-mix(in srgb,var(--c) 72%,var(--pearl));text-shadow:0 0 26px color-mix(in srgb,var(--c) 32%,transparent)}
+.name .role{display:block;font-size:clamp(.72rem,2.9vw,.86rem);color:var(--faint);margin-top:2px;
+  transition:color .3s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.name:hover .role{color:var(--muted)}
+.name .arrow{flex:0 0 auto;width:clamp(22px,6vw,30px);height:clamp(22px,6vw,30px);color:var(--c);
+  opacity:0;transform:translateX(14px) rotate(-45deg);transition:.45s var(--ease)}
+.name:hover .arrow,.name:focus-visible .arrow{opacity:.9;transform:none}
+.hint{width:min(760px,100%);margin:26px auto 0;text-align:center;font-size:.74rem;color:var(--faint);
+  letter-spacing:.04em;transition:opacity .6s}
+.hint.gone{opacity:0}
 
-/* ---------- teams strip ---------- */
-.teams{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 4vh;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.tm{border:1px solid var(--line-soft);border-radius:16px;padding:16px 18px;background:linear-gradient(180deg,rgba(12,36,40,.66),rgba(7,26,29,.66));position:relative;overflow:hidden}
-.tm::before{content:"";position:absolute;inset-inline-start:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--c,var(--amber));box-shadow:0 0 18px var(--c,var(--amber))}
-.tm b{font-family:var(--display);font-size:1.18rem;font-weight:400;display:block;margin-bottom:2px}
-.tm p{font-size:.82rem;color:var(--muted);line-height:1.8}
-.tm span{font-size:.7rem;color:var(--c,var(--amber));letter-spacing:.04em}
+/* ============ member page ============ */
+.member{min-height:100dvh;padding-bottom:14vh}
+.m-wrap{width:min(920px,100%);margin:0 auto;padding:0 clamp(14px,4.2vw,34px)}
+.m-hero{padding:calc(var(--top) + 20px) 0 6px}
+.back{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;color:var(--muted);
+  padding:9px 14px 9px 10px;border:1px solid var(--line-soft);border-radius:999px;margin-bottom:clamp(16px,4vw,28px);
+  transition:.25s}
+.back svg{width:15px;height:15px;transition:transform .3s var(--ease)}
+.back:hover{color:var(--pearl);border-color:var(--line);background:rgba(255,179,0,.07)}
+.back:hover svg{transform:translateX(4px)}
+.m-kicker{display:flex;align-items:center;gap:9px;font-size:.74rem;letter-spacing:.06em;color:var(--c);margin-bottom:6px}
+.m-kicker .d{width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 12px 2px color-mix(in srgb,var(--c) 60%,transparent)}
+.m-name{font-family:var(--display);font-weight:400;font-size:clamp(2.5rem,11vw,4.6rem);line-height:1.05;
+  color:var(--pearl);text-shadow:0 0 40px color-mix(in srgb,var(--c) 18%,transparent)}
+.m-full{color:var(--muted);font-size:clamp(.78rem,3vw,.9rem);margin-top:8px}
+.m-one{font-size:clamp(.95rem,3.7vw,1.12rem);line-height:1.85;color:color-mix(in srgb,var(--pearl) 88%,var(--night));
+  margin-top:clamp(14px,3.4vw,20px);max-width:62ch}
+.m-status{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:13px 15px;border-radius:14px;
+  background:color-mix(in srgb,var(--night-2) 88%,transparent);border:1px solid var(--line-soft);font-size:.85rem;line-height:1.75}
+.m-status b{color:var(--c);font-weight:500;flex:0 0 auto}
+.m-status span{color:var(--muted)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line-soft);border-radius:12px;padding:9px 13px;background:rgba(255,255,255,.02);min-width:104px}
+.chip b{display:block;font-family:var(--mono);font-size:.9rem;color:var(--c);font-weight:500;line-height:1.3;direction:ltr;text-align:center}
+.chip span{display:block;font-size:.66rem;color:var(--faint);margin-top:3px;line-height:1.45;text-align:center}
+.warn{display:flex;gap:10px;margin-top:16px;padding:13px 15px;border-radius:14px;font-size:.82rem;line-height:1.75;
+  color:#FFD9A0;background:rgba(255,143,0,.08);border:1px solid rgba(255,143,0,.3)}
+.warn svg{width:16px;height:16px;flex:0 0 auto;margin-top:3px}
+.prog{margin-top:18px;display:flex;align-items:center;gap:12px;font-size:.74rem;color:var(--faint)}
+.prog .track{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}
+.prog .track i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--c),var(--amber-soft));
+  transition:width .6s var(--ease)}
+.prog b{color:var(--c);font-family:var(--mono);font-weight:500}
 
-/* ---------- grid ---------- */
-.section-head{max-width:1180px;margin:0 auto;padding:4vh clamp(16px,4vw,40px) 14px;display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
-.section-head h2{font-family:var(--display);font-weight:400;font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.3}
-.section-head h2 em{font-style:normal;color:var(--amber-soft)}
-.section-head p{font-size:.85rem;color:var(--muted);margin-inline-start:auto;max-width:34ch;line-height:1.8}
-.filters{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 18px;display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1px solid var(--line-soft);border-radius:999px;padding:7px 15px;font-size:.78rem;color:var(--muted);transition:.25s;background:rgba(7,26,29,.4)}
-.chip:hover{color:var(--pearl);border-color:var(--line)}
-.chip.on{color:#1B1408;background:linear-gradient(180deg,var(--amber-soft),var(--amber));border-color:transparent;font-weight:600}
-.grid{max-width:1180px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 10vh;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(258px,1fr))}
-.card{position:relative;text-align:start;border:1px solid var(--line-soft);border-radius:20px;padding:20px 20px 16px;overflow:hidden;
-  background:linear-gradient(180deg,rgba(12,36,40,.72),rgba(7,26,29,.82));
-  transition:transform .45s var(--spring),border-color .35s,box-shadow .45s;display:flex;flex-direction:column;gap:12px;min-height:212px;width:100%}
-.card::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--c,var(--amber)) 22%,transparent),transparent 62%);opacity:0;transition:opacity .45s;pointer-events:none}
-.card:hover,.card:focus-visible{transform:translateY(-5px);border-color:color-mix(in srgb,var(--c,var(--amber)) 48%,transparent);box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 0 1px color-mix(in srgb,var(--c,var(--amber)) 16%,transparent),0 0 34px color-mix(in srgb,var(--c,var(--amber)) 12%,transparent)}
-.card:hover::after,.card:focus-visible::after{opacity:1}
-.card .top{display:flex;align-items:center;gap:13px;position:relative;z-index:1}
-.av{width:52px;height:52px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
-  font-family:var(--display);font-size:1.5rem;color:#0A1512;
-  background:radial-gradient(circle at 50% 40%,var(--moon),var(--c,var(--amber)) 55%,color-mix(in srgb,var(--c,var(--amber)) 55%,#071A1D) 100%);
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--c,var(--amber)) 60%,transparent),0 8px 24px color-mix(in srgb,var(--c,var(--amber)) 26%,transparent)}
-.card h3{font-family:var(--display);font-weight:400;font-size:1.24rem;line-height:1.4}
-.card .no{position:absolute;top:14px;inset-inline-end:16px;font-size:.7rem;color:var(--faint);font-variant-numeric:tabular-nums;letter-spacing:.1em}
-.card .role{font-size:.86rem;color:var(--muted);line-height:1.8;position:relative;z-index:1;flex:1}
-.card .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
-.badge{font-size:.68rem;padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--c,var(--amber)) 34%,transparent);color:color-mix(in srgb,var(--c,var(--amber)) 76%,var(--pearl));background:color-mix(in srgb,var(--c,var(--amber)) 8%,transparent)}
-.card .open{margin-inline-start:auto;font-size:.74rem;color:var(--amber-text);display:inline-flex;align-items:center;gap:5px;opacity:.75;transition:opacity .3s,gap .3s}
-.card:hover .open{opacity:1;gap:9px}
-.card .open svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-
-/* ---------- note strip ---------- */
-.note{max-width:1180px;margin:0 auto 10vh;padding:18px 22px;border:1px solid var(--line-soft);border-inline-start:3px solid var(--red);border-radius:14px;background:rgba(226,85,63,.06);font-size:.84rem;color:var(--muted);line-height:1.95}
-.note b{color:var(--pearl)}
-
-/* ---------- footer ---------- */
-.foot{position:relative;z-index:2;border-top:1px solid var(--line-soft);padding:34px clamp(16px,4vw,40px) 44px;text-align:center;color:var(--faint);font-size:.78rem;line-height:2}
-.foot b{color:var(--amber-text);font-family:var(--display);font-size:1.05rem;font-weight:400;display:block;margin-bottom:4px}
-
-/* ---------- member overlay ---------- */
-.ov{position:fixed;inset:0;z-index:80;display:none;padding:max(10px,env(safe-area-inset-top)) 12px max(10px,env(safe-area-inset-bottom));
-  background:radial-gradient(120% 80% at 50% 0%,rgba(12,36,40,.9),rgba(4,12,18,.96));
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow-y:auto;overscroll-behavior:contain}
-.ov.open{display:block;animation:ovIn .3s var(--ease)}
-@keyframes ovIn{from{opacity:0}to{opacity:1}}
-.panel{width:min(920px,100%);margin:0 auto;border:1px solid var(--line);border-radius:24px;overflow:hidden;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--night-2) 94%,transparent),var(--plate-solid));
-  box-shadow:0 40px 100px rgba(0,0,0,.7),0 0 50px color-mix(in srgb,var(--c,var(--amber)) 12%,transparent);
-  animation:pIn .42s var(--spring) both}
-@keyframes pIn{from{opacity:0;transform:translateY(16px) scale(.99)}to{opacity:1;transform:none}}
-.p-head{position:relative;padding:22px 24px 0;background:radial-gradient(120% 140% at 100% 0%,color-mix(in srgb,var(--c,var(--amber)) 20%,transparent),transparent 60%)}
-.p-top{display:flex;align-items:flex-start;gap:16px}
-.p-top .av{width:66px;height:66px;font-size:1.9rem}
-.p-id{flex:1;min-width:0}
-.p-id h2{font-family:var(--display);font-weight:400;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.35}
-.p-id .sub{font-size:.8rem;color:color-mix(in srgb,var(--c,var(--amber)) 80%,var(--pearl));margin-top:3px}
-.p-id .one{font-size:.88rem;color:var(--muted);margin-top:6px;line-height:1.8}
-.p-x{width:36px;height:36px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line-soft);display:grid;place-items:center;color:var(--pearl);transition:.25s}
-.p-x:hover{border-color:var(--line);background:rgba(255,179,0,.1)}
-.p-x svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.tabs{display:flex;gap:4px;margin-top:18px;border-bottom:1px solid var(--line-soft);overflow-x:auto;scrollbar-width:none}
+/* tabs */
+.tabs{position:sticky;top:var(--top);z-index:30;margin-top:clamp(16px,3vw,24px);
+  display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  padding:8px 0 10px;background:linear-gradient(180deg,rgba(4,11,15,.94) 55%,rgba(4,11,15,.6));
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
 .tabs::-webkit-scrollbar{display:none}
-.tab{padding:11px 14px;font-size:.82rem;color:var(--faint);border-bottom:2px solid transparent;white-space:nowrap;transition:.25s}
+.tab{flex:0 0 auto;padding:9px 15px;border-radius:999px;font-size:.82rem;color:var(--muted);
+  white-space:nowrap;transition:color .25s,background .25s;position:relative}
 .tab:hover{color:var(--pearl)}
-.tab.on{color:var(--amber-text);border-bottom-color:var(--amber)}
-.p-body{padding:22px 24px 26px;max-height:min(66vh,720px);overflow-y:auto;overscroll-behavior:contain}
-.pane{display:none}
-.pane.on{display:block;animation:fade .35s var(--ease)}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.p-foot{display:flex;align-items:center;gap:10px;padding:14px 24px;border-top:1px solid var(--line-soft);background:rgba(7,26,29,.5)}
-.navbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-soft);border-radius:999px;padding:8px 14px;font-size:.78rem;color:var(--muted);transition:.25s}
-.navbtn:hover{color:var(--pearl);border-color:var(--line)}
-.navbtn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.p-foot .who{margin-inline-start:auto;font-size:.74rem;color:var(--faint);text-align:end;line-height:1.7}
-.copy{border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:.78rem;color:var(--amber-text);transition:.25s;white-space:nowrap}
-.copy:hover{background:rgba(255,179,0,.1);color:var(--moon)}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:95;background:linear-gradient(180deg,var(--amber-soft),var(--amber));color:#1B1408;font-size:.82rem;font-weight:600;padding:10px 20px;border-radius:999px;box-shadow:0 14px 40px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s,transform .35s var(--spring)}
-.toast.on{opacity:1;transform:translate(-50%,0)}
+.tab[aria-selected="true"]{color:#08110F;background:var(--c);font-weight:500;
+  box-shadow:0 6px 24px -8px color-mix(in srgb,var(--c) 70%,transparent)}
+.panel{padding-top:clamp(20px,4vw,30px)}
 
-/* panes content */
-.h{font-family:var(--display);font-size:1.15rem;font-weight:400;color:var(--pearl);margin:22px 0 10px;display:flex;align-items:center;gap:10px}
-.h:first-child{margin-top:0}
-.h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
-.h b{color:var(--amber-text);font-weight:400}
-ul.plain{list-style:none;display:grid;gap:8px}
-ul.plain li{font-size:.88rem;color:var(--muted);line-height:1.95;padding-inline-start:16px;position:relative}
-ul.plain li::before{content:"";position:absolute;inset-inline-start:0;top:.75em;width:5px;height:5px;border-radius:50%;background:var(--c,var(--amber));opacity:.8}
-ul.plain li b{color:var(--pearl);font-weight:500}
-ol.steps{list-style:none;display:grid;gap:12px;counter-reset:s}
-ol.steps li{counter-increment:s;position:relative;padding-inline-start:42px;font-size:.88rem;color:var(--muted);line-height:1.95}
-ol.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:1px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;
-  font-size:.76rem;font-weight:600;color:#0A1512;background:linear-gradient(180deg,var(--amber-soft),var(--amber));box-shadow:0 0 16px rgba(255,179,0,.22)}
-ol.steps li b{color:var(--pearl);font-weight:500}
-ol.steps li small{display:block;color:var(--faint);font-size:.78rem;margin-top:2px;line-height:1.8}
-.probs{display:grid;gap:10px}
-.prob{border:1px solid color-mix(in srgb,var(--red) 26%,transparent);border-radius:14px;padding:13px 15px;background:color-mix(in srgb,var(--red) 7%,transparent)}
-.prob b{display:block;color:#FFD9D2;font-size:.86rem;font-weight:500;margin-bottom:3px}
-.prob span{font-size:.84rem;color:var(--muted);line-height:1.9}
-.coords{display:grid;gap:8px}
-.co{border:1px solid var(--line-soft);border-radius:12px;padding:11px 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:baseline;background:rgba(7,26,29,.4)}
-.co .nm{font-size:.86rem;color:var(--amber-text);border-bottom:1px dashed color-mix(in srgb,var(--amber) 40%,transparent);cursor:pointer;transition:.2s}
-.co .nm:hover{color:var(--moon)}
-.co span{font-size:.83rem;color:var(--muted);line-height:1.85}
-.nums{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-.num{border:1px solid var(--line-soft);border-radius:12px;padding:11px 13px;background:rgba(12,36,40,.5)}
-.num b{display:block;font-size:1.02rem;color:var(--amber-text);font-variant-numeric:tabular-nums;line-height:1.4}
-.num small{font-size:.74rem;color:var(--faint);line-height:1.7;display:block;margin-top:2px}
-.files{display:grid;gap:7px}
-.file{display:flex;gap:10px;align-items:baseline;font-size:.84rem;color:var(--muted);padding:8px 12px;border:1px dashed var(--line-soft);border-radius:10px}
-.file b{color:var(--pearl);font-weight:500;font-size:.84rem}
-.file span{color:var(--faint);font-size:.76rem}
-.status{border:1px solid color-mix(in srgb,var(--jade) 30%,transparent);border-radius:14px;padding:13px 15px;background:color-mix(in srgb,var(--jade) 7%,transparent);font-size:.86rem;color:var(--muted);line-height:1.95}
-.status b{color:#D8F3E9;font-weight:500}
+/* theory */
+.sec{margin-bottom:clamp(26px,5vw,40px);opacity:0;transform:translateY(16px);
+  transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.sec.in{opacity:1;transform:none}
+.sec h3{font-family:var(--display);font-weight:400;font-size:clamp(1.2rem,5vw,1.6rem);line-height:1.4;
+  color:var(--pearl);margin-bottom:10px;display:flex;gap:10px;align-items:baseline}
+.sec h3::before{content:"";width:3px;height:1em;border-radius:2px;background:var(--c);flex:0 0 auto;
+  box-shadow:0 0 14px color-mix(in srgb,var(--c) 55%,transparent);transform:translateY(2px)}
+.sec p{font-size:clamp(.88rem,3.5vw,1rem);line-height:1.95;color:color-mix(in srgb,var(--pearl) 82%,var(--night));margin-bottom:10px}
+.sec p b,.sec li b{color:var(--pearl);font-weight:600}
+.sec ul{margin:6px 0 10px;padding-inline-start:20px}
+.sec li{font-size:clamp(.86rem,3.4vw,.98rem);line-height:1.9;color:color-mix(in srgb,var(--pearl) 80%,var(--night));margin-bottom:5px}
+.eq{direction:ltr;text-align:left;font-family:var(--mono);font-size:clamp(.76rem,3.1vw,.86rem);
+  background:linear-gradient(180deg,rgba(255,179,0,.07),rgba(255,179,0,.03));
+  border:1px solid var(--line);border-inline-start:3px solid var(--c);border-radius:10px;
+  padding:11px 14px;margin:12px 0;color:#FFE7B4;overflow-x:auto;white-space:pre;line-height:1.75;
+  -webkit-overflow-scrolling:touch}
+.tbl{width:100%;overflow-x:auto;margin:12px 0;border-radius:12px;border:1px solid var(--line-soft);-webkit-overflow-scrolling:touch}
+.tbl table{border-collapse:collapse;width:100%;min-width:420px;font-size:.82rem}
+.tbl th{background:rgba(255,179,0,.09);color:var(--amber-soft);font-weight:500;text-align:right;
+  padding:10px 12px;white-space:nowrap;font-size:.78rem}
+.tbl td{padding:10px 12px;border-top:1px solid var(--line-soft);color:color-mix(in srgb,var(--pearl) 84%,var(--night));line-height:1.65}
+.tbl tr:hover td{background:rgba(255,255,255,.02)}
+.note{margin:12px 0;padding:11px 14px;border-radius:11px;font-size:.82rem;line-height:1.8;
+  color:#CFE7E2;background:rgba(124,207,176,.08);border:1px solid rgba(124,207,176,.24)}
 
-@media (max-width:640px){
-  .hero{padding-top:calc(var(--bar) + 5vh)}
-  .p-head{padding:18px 16px 0}
-  .p-body{padding:18px 16px 22px;max-height:none}
-  .p-foot{padding:12px 16px;flex-wrap:wrap}
-  .p-foot .who{width:100%;text-align:start;margin:0}
-  .panel{border-radius:18px}
-  .card{min-height:auto}
-  .co{grid-template-columns:1fr;gap:2px}
+/* tasks */
+.task{display:flex;gap:14px;padding:15px 0;border-bottom:1px solid var(--line-soft);align-items:flex-start}
+.task:last-child{border-bottom:0}
+.task .num{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+  font-family:var(--mono);font-size:.76rem;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);
+  background:color-mix(in srgb,var(--c) 9%,transparent);transition:.4s var(--ease)}
+.task.done .num{background:var(--c);color:#08110F;border-color:var(--c);transform:scale(.94)}
+.task .body{flex:1;min-width:0}
+.task h4{font-size:clamp(.92rem,3.7vw,1.02rem);font-weight:600;color:var(--pearl);line-height:1.6;
+  display:flex;gap:9px;align-items:flex-start;cursor:pointer;transition:color .25s}
+.task h4:hover{color:var(--c)}
+.task p{font-size:clamp(.84rem,3.4vw,.94rem);line-height:1.9;color:var(--muted);margin-top:5px}
+.task .out{display:inline-flex;gap:6px;margin-top:8px;font-size:.76rem;color:color-mix(in srgb,var(--c) 85%,var(--pearl));
+  background:color-mix(in srgb,var(--c) 8%,transparent);border:1px solid color-mix(in srgb,var(--c) 22%,transparent);
+  padding:5px 10px;border-radius:8px;line-height:1.6}
+.task.done h4{color:var(--faint);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.task .check{flex:0 0 auto;width:26px;height:26px;border-radius:8px;border:1px solid var(--line-soft);
+  display:grid;place-items:center;transition:.25s;margin-top:2px}
+.task .check svg{width:14px;height:14px;color:var(--c);opacity:0;transform:scale(.5);transition:.3s var(--spring)}
+.task.done .check{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.task.done .check svg{opacity:1;transform:none}
+
+/* code */
+.code-block{border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;margin-bottom:18px;
+  background:#061417;box-shadow:0 20px 50px -30px rgba(0,0,0,.9)}
+.code-head{display:flex;align-items:center;gap:10px;padding:10px 13px;background:rgba(255,255,255,.03);
+  border-bottom:1px solid var(--line-soft);flex-wrap:wrap}
+.code-head .fn{font-family:var(--mono);font-size:.8rem;color:var(--amber-soft);direction:ltr;flex:1;min-width:120px}
+.code-head .act{display:inline-flex;align-items:center;gap:5px;font-size:.72rem;color:var(--muted);
+  border:1px solid var(--line-soft);border-radius:8px;padding:5px 9px;transition:.22s}
+.code-head .act:hover{color:var(--pearl);border-color:var(--line);background:rgba(255,179,0,.1)}
+.code-head .act svg{width:12px;height:12px}
+.code-note{padding:10px 14px;font-size:.8rem;color:var(--muted);border-bottom:1px solid var(--line-soft);line-height:1.7}
+pre.code{margin:0;padding:14px 4px 14px 0;overflow-x:auto;direction:ltr;text-align:left;-webkit-overflow-scrolling:touch}
+pre.code code{font-family:var(--mono);font-size:clamp(.68rem,2.7vw,.79rem);line-height:1.75;color:#CFE3E0;
+  display:block;padding-inline:14px;white-space:pre;tab-size:2}
+pre.code::-webkit-scrollbar{height:6px}
+pre.code::-webkit-scrollbar-thumb{background:rgba(255,179,0,.25);border-radius:99px}
+
+/* files & links */
+.grid2{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.card{padding:14px 15px;border-radius:13px;border:1px solid var(--line-soft);background:rgba(255,255,255,.022);
+  transition:.3s var(--ease);display:block}
+a.card:hover{border-color:color-mix(in srgb,var(--c) 40%,transparent);background:color-mix(in srgb,var(--c) 7%,transparent);transform:translateY(-2px)}
+.card b{display:block;font-size:.9rem;color:var(--pearl);font-weight:600;line-height:1.55;word-break:break-word}
+.card span{display:block;font-size:.78rem;color:var(--muted);margin-top:4px;line-height:1.65}
+.card .host{display:inline-block;font-family:var(--mono);font-size:.68rem;color:var(--c);margin-top:7px;direction:ltr;opacity:.85}
+.sub-h{font-family:var(--display);font-size:1.1rem;color:var(--amber-soft);margin:22px 0 12px;font-weight:400}
+.sub-h:first-child{margin-top:0}
+
+/* problems */
+details.prob{border:1px solid var(--line-soft);border-radius:12px;margin-bottom:9px;overflow:hidden;
+  background:rgba(255,255,255,.018);transition:.3s}
+details.prob[open]{border-color:color-mix(in srgb,var(--c) 34%,transparent);background:color-mix(in srgb,var(--c) 5%,transparent)}
+details.prob summary{list-style:none;cursor:pointer;padding:13px 15px;font-size:.9rem;font-weight:500;
+  color:var(--pearl);display:flex;gap:10px;align-items:center;line-height:1.6}
+details.prob summary::-webkit-details-marker{display:none}
+details.prob summary::before{content:"+";font-family:var(--mono);color:var(--c);font-size:1rem;flex:0 0 auto;
+  width:16px;text-align:center;transition:transform .3s var(--ease)}
+details.prob[open] summary::before{transform:rotate(45deg)}
+details.prob .a{padding:0 15px 14px 41px;font-size:.85rem;line-height:1.9;color:var(--muted)}
+
+/* coords */
+.coord{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+.coord:last-child{border-bottom:0}
+.coord .av{flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
+  font-family:var(--display);font-size:1.05rem;color:#08110F;background:var(--c);opacity:.92}
+.coord .who{font-size:.9rem;font-weight:600;color:var(--pearl)}
+.coord .what{font-size:.83rem;color:var(--muted);line-height:1.8;margin-top:2px}
+a.coord{transition:.25s}
+a.coord:hover .who{color:var(--c)}
+
+/* toast */
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+  z-index:80;background:rgba(10,29,33,.97);border:1px solid var(--line);color:var(--pearl);
+  padding:11px 20px;border-radius:999px;font-size:.82rem;opacity:0;pointer-events:none;
+  transition:opacity .35s,transform .35s var(--ease);box-shadow:0 18px 50px -20px #000}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* route transitions */
+@keyframes pageIn{from{opacity:0;transform:translateY(14px) scale(.995)}to{opacity:1;transform:none}}
+.page-in{animation:pageIn .55s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.rise{opacity:0;animation:fadeUp .6s var(--ease) forwards;animation-delay:calc(var(--d,0) * 1ms)}
+
+/* desktop tweaks */
+@media (min-width:820px){
+  .m-hero{padding-top:calc(var(--top) + 40px)}
+  .tabs{justify-content:flex-start}
+  .home{padding-top:calc(var(--top) + 9vh)}
 }
 @media (prefers-reduced-motion:reduce){
-  *{animation-duration:.001s!important;transition-duration:.001s!important}
-  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .names li,.sec,.rise{opacity:1 !important;transform:none !important}
 }
 </style>
 </head>
 <body>
-<div id="loader" role="status" aria-live="polite">
-  <div class="ld">
-    <div class="ld-lantern" aria-hidden="true"></div>
-    <p>بنجهّز الفريق</p>
-    <small>YAQIZ · TEAM</small>
-  </div>
-</div>
+<div class="bg"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+<div class="grain"></div>
+<div class="glow" id="glow"></div>
 
-<div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
-<div class="grain" aria-hidden="true"></div>
-
-<header class="bar" id="bar">
-  <a class="brand" href="#top" aria-label="فريق يَقِظ، للأعلى">
-    <svg viewBox="0 0 22 28" aria-hidden="true"><line x1="11" y1="0" x2="11" y2="4" stroke="#FFE082" stroke-width="1"/><rect x="6" y="4" width="10" height="2" rx="1" fill="#5C3B24"/><ellipse cx="11" cy="14" rx="9" ry="8.5" fill="#FFB300"/><ellipse cx="11" cy="14.5" rx="5" ry="6.5" fill="#FFE082" opacity=".75"/><path d="M4 14 Q11 9 18 14 M4 16 Q11 21 18 16" stroke="#FF8F00" stroke-width=".7" fill="none" opacity=".7"/><rect x="6" y="22" width="10" height="2" rx="1" fill="#5C3B24"/><line x1="11" y1="24" x2="11" y2="28" stroke="#E2553F" stroke-width="1.4"/></svg>
-    <div><b>يَقِظ</b><span>فريق المشروع</span></div>
-  </a>
-  <nav class="nav" aria-label="تنقل">
-    <a href="#team">التسعة</a>
-    <a href="#teams">الفرق</a>
-    <a href="#how">إزاي تستخدمه</a>
-  </nav>
+<header class="top" id="top">
+  <a class="logo" href="#/" aria-label="YAQIZ EV"><b>YAQIZ</b><i>EV</i></a>
+  <span class="spacer"></span>
+  <button class="copy-link" id="copyLink" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>
+    انسخ لينك الصفحة
+  </button>
 </header>
 
-<main id="top">
-  <section class="hero">
-    <p class="eyebrow">مشروع تخرج · ميكاترونكس · YAQIZ EV</p>
-    <h1>كل واحد في الفريق<em>بيعمل إيه بالظبط</em></h1>
-    <p class="lede">تسعة أعضاء، أربع فرق، وعربية واحدة. دوس على اسم أي حد تفتح صفحته: شغله خطوة بخطوة، ولو حصلت مشكلة يعمل إيه، ومع مين بيتنسق، والأرقام اللي اتفقنا عليها. مكتوب بالتفصيل عشان محدش يحتاج يسأل تاني.</p>
-    <div class="stats">
-      <div class="stat"><b>٩</b><small>أعضاء</small></div>
-      <div class="stat"><b>٤</b><small>فرق عمل</small></div>
-      <div class="stat"><b>١</b><small>عربية اسمها يَقِظ</small></div>
-    </div>
-  </section>
+<main id="app"></main>
+<div id="toast" role="status" aria-live="polite"></div>
 
-  <section class="teams" id="teams" aria-label="الفرق الأربعة">
-    <div class="tm" style="--c:#FFB300"><span>فريق ١</span><b>الميكانيكا</b><p>الشاسيه والعجل والتوجيه والفرامل والكرسي. يوسف وفتحي ومحمود أحمد.</p></div>
-    <div class="tm" style="--c:#7CCFB0"><span>فريق ٢</span><b>الكهربا والقدرة</b><p>الموتور والكنترولر والبطاريات والحماية. شاهندة ومحمود أبو السعود.</p></div>
-    <div class="tm" style="--c:#C9A2FF"><span>فريق ٣</span><b>التابلوه</b><p>الشاشة والواجهة والحساسات والإنذار. شيماء ونوران.</p></div>
-    <div class="tm" style="--c:#E2553F"><span>فريق ٤</span><b>الذكاء الاصطناعي</b><p>الكاميرا والراسبيري وخوارزمية النعاس. شمس وبهاء.</p></div>
-  </section>
-
-  <div class="section-head" id="team">
-    <h2>التسعة <em>بالاسم</em></h2>
-    <p>دوس على أي كارت يفتح صفحة صاحبه كاملة. كل صفحة فيها تابس: شغله، المشاكل، التنسيق، أرقامه.</p>
-  </div>
-  <div class="filters" id="filters" role="group" aria-label="فلترة بالفرقة"></div>
-  <div class="grid" id="grid"></div>
-
-  <div class="note" id="how">
-    <b>قبل ما تقرا:</b> كل اللي مكتوب هنا نظري وتصميمات وكود اتنفذ فعلاً من غير ما القطع تبقى موجودة، والأسعار من مقايسة ١٠ ديسمبر تقديرية ومحتاجة عرض سعر مكتوب من المورد. العربية نفسها لسه ما اتجمعتش، فأي رقم بيتحسب بيتأكد تاني على القطع الحقيقية يوم التركيب. الإجمالي في المقايسة ٦٨٬٦٦٣ جنيه قطع ومكونات، و٨٣٬٦٦٣ شامل المصنعية والاحتياطي.
-  </div>
-</main>
-
-<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
-  <article class="panel" id="panel">
-    <div class="p-head">
-      <div class="p-top">
-        <div class="av" id="ovAv" aria-hidden="true"></div>
-        <div class="p-id">
-          <h2 id="ovTitle"></h2>
-          <div class="sub" id="ovSub"></div>
-          <p class="one" id="ovOne"></p>
-        </div>
-        <button class="p-x" id="ovX" aria-label="اقفل">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
-        </button>
-      </div>
-      <div class="tabs" id="tabs" role="tablist"></div>
-    </div>
-    <div class="p-body" id="pBody"></div>
-    <div class="p-foot">
-      <button class="navbtn" id="prevBtn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><span id="prevName"></span></button>
-      <button class="navbtn" id="nextBtn"><span id="nextName"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
-      <button class="copy" id="copyBtn" type="button">انسخ لينك الصفحة</button>
-      <div class="who" id="ovWho"></div>
-    </div>
-  </article>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite">اللينك اتنسخ، ابعتهوله</div>
-
-<footer class="foot">
-  <b>يَقِظ · YAQIZ EV</b>
-  فريق ميكاترونكس · بإشراف محمد علي، قائد الفريق<br>
-  الصفحة دي معمولة عشان كل واحد يعرف شغله بالظبط من غير اجتماع زيادة.
-</footer>
-<script>
-const TEAMS = {
-  ai:      {label:'الذكاء الاصطناعي', c:'#E2553F'},
-  dash:    {label:'التابلوه',          c:'#C9A2FF'},
-  power:   {label:'الكهربا والقدرة',   c:'#7CCFB0'},
-  mech:    {label:'الميكانيكا',        c:'#FFB300'}
-};
-
-const MEMBERS = [
-{
-  id:'hanan', name:'شمس', letter:'ش', team:'ai',
-  sub:'حنان محمد عبدالقادر · فريق الذكاء الاصطناعي',
-  one:'خوارزمية كشف النعاس: العين بتتقري من الكاميرا، والقرار بيطلع DROWSY قبل ما السواق ينام فعلاً.',
-  status:'الخوارزمية خلصت واشتغلت على اللابتوب بالكاميرا. آخر حاجة اتبعتت ليها حزمة فيها وضع الفيديو المسجل وتسجيل كل حدث نعاس بوقته، والفاضل إنها تظبط العتبات على فيديوهات حقيقية وتنقل الكود على الراسبيري لما ييجي.',
-  tools:['Python ٣٫١١ (مش ٣٫١٣)','OpenCV','MediaPipe 0.10.18','NumPy أقل من ٢','VS Code','جوجل شيت لجدول التجارب'],
-  steps:[
-    {t:'تثبت البايثون والمكتبات', d:'Python 3.11 أو 3.12، وبعدها من التيرمنال: pip install opencv-python mediapipe numpy.mediapipe بيدعم من ٣٫٩ لـ ٣٫١٢ بس، فلو النسخة ٣٫١٣ مش هيتسطب.'},
-    {t:'تقسم الكود تلات ملفات', d:'config.py فيه كل الإعدادات والعتبات، وdetector.py بيطلع نقاط الوش ويحسب EAR و MAR، وdrowsy.py فيه المعايرة والعداد وماكينة الحالة. التقسيم ده هو اللي بيخلي أي رقم يتغير من مكان واحد.'},
-    {t:'تختبر المنطق من غير كاميرا', d:'test_drowsy.py بأرقام جاهزة: تدخليلها EAR عين مفتوحة وعين مقفولة وتشوفي الحالة اتغيرت صح ولا لأ. ده أسرع اختبار وأرخصه.'},
-    {t:'تشغّل على الكاميرا الحقيقية', d:'main.py وSHOW_PREVIEW = True، تشوف الأرقام على الشاشة: أول ثانية أو اتنين CALIB وبعدها OK، ولما تقفل عينها ثانية ونص يكتب DROWSY.'},
-    {t:'تعاير على فيديو مسجل', d:'تحط اسم الفيديو في config.py والبرنامج يقرا منه بدل الكاميرا. تسجل فيديو وهي بتقفل عينها وتعدي عليه، وتظبط العتبات لحد ما التنبيه يطلع في الوقت الصح من غير إنذار كاذب.'},
-    {t:'تسجل كل حدث', d:'كل نعاس بيتكتب في ملف بوقته وقيمة EAR ساعتها، عشان التقرير يبقى فيه دليل مش كلام.'},
-    {t:'تبعت الإشارة للـ ESP32', d:'سطرين في آخر اللوب بيبعتوا حرف على السيريال لما النعاس يتكتشف، ومعاهم كود yaqiz_esp32.ino جاهز يترفع على البورد ويشغل موتور الكرسي.'},
-    {t:'تكتب جزء التقرير', d:'شرح EAR و PERCLOS، وليه استبعدنا الطرق التانية، وجدول التجارب ونتايجه.'}
-  ],
-  probs:[
-    {q:'mediapipe مش بيتسطب', a:'غالباً نسخة البايثون ٣٫١٣. تنزل ٣٫١١ أو ٣٫١٢ وتختارها من Ctrl+Shift+P ← Python Select Interpreter، وبعدها تعيد الأمر.'},
-    {q:'EAR واقف على رقم واحد مش بيتحرك', a:'نقاط الوش مش لاقية الوش: إضاءة ضعيفة أو الوش بعيد أو الكاميرا مش شايفاه. تجرب إضاءة أقرب، وتتأكد إن الحالة بتتحول لـ NOFACE.'},
-    {q:'إنذار كاذب كتير', a:'العتبة مش مناسبة للشخص. تزوّد عدد الفريمات المتتالية وتخلي القرار ١٫٥ ثانية قفل متواصل أو PERCLOS ٤٠٪ في آخر ١٠ ثواني، وتعيد المعايرة.'},
-    {q:'الإنذار مش بييجي خالص وهي مقفلة عينها', a:'العتبة واطية أو المعايرة اتعملت وهي لابسة نضارة وشالتها. تعيد CALIB في نفس ظروف القيادة.'},
-    {q:'الكاميرا مش بتفتح', a:'رقم الكاميرا غلط. تجرب 1 بدل 0، وتقفل أي برنامج تاني ماسك الكاميرا.'},
-    {q:'إشارة السيريال مش واصلة للـ ESP32', a:'بورت غلط أو الأرضي مش مشترك. تشوف اسم البورت في Device Manager وتتأكد من الأرضي المشترك بين الراسبيري والـ ESP32.'}
-  ],
-  coords:[
-    {name:'بهاء', id:'bahaa', what:'الكاميرا والراسبيري وملف الخدمة اللي بيشغل الكود لوحده، والتأخير الكلي من قفل العين للبازر.'},
-    {name:'نوران', id:'nouran', what:'بروتوكول الرسائل: OK و CALIB و DROWSY و NOFACE، والفاصل الزمني والتايم أوت.'},
-    {name:'شيماء', id:'shaimaa', what:'تنبيه WAKE UP وحالة السواق على الشاشة ولون كل حالة.'}
-  ],
-  nums:[
-    {v:'0.929', l:'AUC على صور حقيقية بـ MediaPipe'},
-    {v:'١٫٤٧ ث', l:'من قفل العين لحد الإنذار'},
-    {v:'٠٫٢ ث', l:'رمشة عادية مش بتضرب إنذار'},
-    {v:'١٫٥ ث', l:'قفل متواصل = نعاس'},
-    {v:'٤٠٪', l:'PERCLOS في آخر ١٠ ثواني = نعاس'},
-    {v:'٢ ث', l:'الوش مختفي = NOFACE'},
-    {v:'صفر جنيه', l:'شغالة على راسبيري بهاء'}
-  ],
-  warn:'العتبات بتتعاير على الشخص نفسه، مفيش رقم سحري ينفع لكل الناس. واللي اتجرب لحد دلوقتي على اللابتوب بكاميرا عادية، مش على العربية وهي ماشية.',
-  files:[
-    {n:'hanan-algorithm.pdf', d:'تقرير الخوارزمية والتجارب'},
-    {n:'دروس الكود', d:'config.py · detector.py · drowsy.py · test_drowsy.py'},
-    {n:'YAQIZ-Drowsy-v4.zip', d:'وضع الفيديو المسجل + تسجيل الأحداث + كود ESP32'},
-    {n:'مقارنة الطريقتين', d:'صورة LBF مقابل MediaPipe وسيناريو القيادة'}
-  ]
-},
-{
-  id:'bahaa', name:'بهاء', letter:'ب', team:'ai',
-  sub:'بهاء محمود عبدالسلام · فريق الذكاء الاصطناعي',
-  one:'الراسبيري والكاميرا: هو اللي بيخلي كود شمس يشتغل جوه العربية من غير لابتوب، وبيربطه بالـ ESP32.',
-  status:'كود الكاميرا والسيريال وملف الخدمة اللي بيشغل البرنامج لوحده كلهم مكتوبين وجاهزين. الفاضل الراسبيري نفسه والكاميرا والتبريد والتركيب على العربية.',
-  tools:['Raspberry Pi 4 موديل B · ٤ جيجا','كاميرا الراسبيري','Raspberry Pi Imager','Raspbian / Raspberry Pi OS','mediapipe 0.10.18 · opencv · pyserial · numpy<2','مروحة ٣٠ مللي + هيت سينك'],
-  steps:[
-    {t:'يكتب النظام على الكارت', d:'Raspberry Pi Imager، ويحط الواي فاي واسم المستخدم وكلمة السر ويفتح SSH من الإعدادات قبل الكتابة، عشان يشتغل عليه من اللابتوب من غير شاشة.'},
-    {t:'ينصب المكتبات', d:'ملف أوامر واحد فيه mediapipe 0.10.18 و opencv و pyserial و numpy أقل من ٢. يتنفذ مرة واحدة على الراسبيري.'},
-    {t:'يكتب كود الكاميرا', d:'camera.py بيقرا من كاميرا الراسبيري بدل كاميرا اللابتوب، وserial_out.py بيبعت الحالة على السيريال، وmain.py بيربط الاتنين.'},
-    {t:'يجهز التشغيل التلقائي', d:'ملف drowsy.service باليوزر الصح، عشان أول ما العربية تتفتح البرنامج يقوم لوحده من غير ما حد يفتح تيرمنال.'},
-    {t:'يوصل UART بين الراسبيري والـ ESP32', d:'GPIO14 و 15 مع أرضي مشترك، ويتفق مع نوران على الفاصل الزمني بين الرسائل.'},
-    {t:'يحل التبريد', d:'المروحة ٣٠ مللي إلزامية مش رفاهية، والراسبيري جوه صندوق مقفول بيسخن ويهبد سرعته. يقيس الحرارة بـ vcgencmd measure_temp ويسجلها في جدول المتابعة.'},
-    {t:'يكتب خطوات أول تشغيل على العربية', d:'واحدة واحدة، عشان يوم التركيب مفيش تجربة وغلط.'},
-    {t:'يظبط مكان الكاميرا', d:'قدام السواق على وشه مباشرة، بعيد عن الشمس المباشرة، ومركبة على حامل يوسف.'}
-  ],
-  probs:[
-    {q:'الراسبيري بيسخن وبيهبد', a:'مروحة ٣٠ مللي وهيت سينك، وتشوف vcgencmd measure_temp: لو فوق ٨٠ درجة فيه throttle. والحرارة جوه العربية أعلى من الأوضة.'},
-    {q:'mediapipe مش عايز يتسطب على ARM', a:'نسخة البايثون أو نسخة المكتبة مش متوافقة. تجرب النسخة المحددة 0.10.18، ولو رفضت يبقى البديل OpenCV بموديل تاني، والكود مفصول فالتغيير في ملف واحد.'},
-    {q:'الكاميرا مش ظاهرة', a:'الشريط متعكس أو مش مقفول صح، وتتأكد إن الكاميرا مفعلة من raspi-config.'},
-    {q:'الكارت بيتلف أو الجهاز بيعيد التشغيل', a:'تغذية ضعيفة. محول ٥ فولت ٣ أمبير، وكابل قصير سميك.'},
-    {q:'السيريال مش شغال', a:'اليوزر مش في مجموعة dialout، أو البورت غلط. تضيفه للمجموعة وتعيد الدخول.'},
-    {q:'البرنامج بيقف لوحده بعد فترة', a:'drowsy.service بيعيد التشغيل تلقائي، وتسجل آخر سطور اللوج عشان تعرف السبب.'}
-  ],
-  coords:[
-    {name:'شمس', id:'hanan', what:'ملفات الكود نفسها والعتبات، وهو اللي بينقل شغلها على الراسبيري.'},
-    {name:'نوران', id:'nouran', what:'بروتوكول UART والفاصل الزمني والتايم أوت لو الـ Pi سكت.'},
-    {name:'يوسف', id:'youssef', what:'حامل الكاميرا ومقاساته على الشاسيه.'},
-    {name:'شيماء', id:'shaimaa', what:'حالة السواق اللي بتتعرض على الشاشة.'},
-    {name:'شاهندة', id:'shahenda', what:'تغذية ٥ فولت للراسبيري من محولات العربية.'}
-  ],
-  nums:[
-    {v:'٢١ إطار/ث', l:'Pi 4 · ٤ جيجا هو اللي جابها'},
-    {v:'١٠٨ مللي', l:'من قفل العين للبازر (تأخير كلي)'},
-    {v:'١٠٬٣٨٩ ج', l:'مقايسة الراسبيري والكاميرا'},
-    {v:'٧٬٨٠٠ ج', l:'الراسبيري لوحده = ٦٣٪ من الإلكترونيات'},
-    {v:'٤ جيجا', l:'أقل من كده بيبقى على الحد أو أقل'}
-  ],
-  warn:'الرقم ده اتقاس على اللابتوب والراسبيري مش موجود. أول ما ييجي لازم يتأكد على الجهاز نفسه قبل ما نقول إنه شغال.',
-  files:[
-    {n:'bahaa-pi.pdf', d:'تقرير الراسبيري والكاميرا والتجميع'},
-    {n:'كود الراسبيري', d:'camera.py · serial_out.py · main.py · drowsy.service'},
-    {n:'مقايسة بهاء', d:'١٠٬٣٨٩ جنيه، أغلبه الراسبيري'},
-    {n:'قياس فتحة العين', d:'الرسم اللي طلع منه قرار دقة الكاميرا'}
-  ]
-},
-{
-  id:'shaimaa', name:'شيماء', letter:'ش', team:'dash',
-  sub:'شيماء رأفت صادق · فريق التابلوه',
-  one:'الشاشة والواجهة اللي السواق بيشوفها: السرعة والبطارية وحالة السواق، وأول ما الحالة تبقى نعسان الشاشة تولع أحمر.',
-  status:'التصميم والكود جاهزين ومختبرين على المحاكي (٢٢ اختبار نجحوا). الفاضل الشاشة الحقيقية والتركيب على العربية والتجربة في الشمس.',
-  tools:['Arduino IDE + Arduino-ESP32 core','مكتبة Adafruit GFX Library','مكتبة Adafruit ILI9341','شاشة TFT 2.8 بوصة ILI9341 · SPI · 240×320','Figma أو Wokwi للتصميم والتجربة','ملف yaqiz_dashboard.ino'],
-  steps:[
-    {t:'تختار الشاشة وترسم الواجهة', d:'شاشة ILI9341 مقاس ٢٤٠×٣٢٠، وترسم على فيجما فريم بنفس المقاس وتحدد مكان كل عنصر X و Y ومقاسه قبل أي كود.'},
-    {t:'تنزل المكتبتين', d:'من Library Manager: Adafruit GFX Library و Adafruit ILI9341. وتشغل مثال graphicstest الأول عشان تتأكد إن الشاشة والتوصيل سليمين.'},
-    {t:'تكتب دوال الرسم لوحدها', d:'drawSpeed و drawDirection و drawBatteryBar و drawPackVoltage و drawDriverState، وكل واحدة تاخد قيمة وتترسم في مكانها. الأول بقيم تجريبية من غير حساسات.'},
-    {t:'تجرب الحالات الأربعة', d:'OK و CALIB و DROWSY و NOFACE على Wokwi، وتظبط الألوان: النعاس أحمر واضح والنايم أقوى.'},
-    {t:'تحدّث المناطق المتغيرة بس', d:'مش بتمسح الشاشة كلها كل مرة. بترسم العنصر اللي رقمه اتغير بس، وده اللي بيخلي التحديث ٨ مرات أسرع.'},
-    {t:'تستقبل بيانات نوران الحقيقية', d:'السرعة والاتجاه والجهد والتيار ونسبة الشحن، وتتفق معاها على شكل البيانات بالظبط في أسبوع ٥ لـ ٦.'},
-    {t:'تظبط WAKE UP مع بهاء وشمس', d:'تنبيه النعاس بيظهر على الشاشة في نفس لحظة البازر والاهتزاز، مش بعدهم.'},
-    {t:'تركب وتختبر في الشمس', d:'تركب الشاشة على القاعدة اللي يوسف عملها، وتجربها في الشمس وفي الاهتزاز، وتركب غطاء ظل عشان الانعكاس.'}
-  ],
-  probs:[
-    {q:'الشاشة سودا أو بيضا', a:'توصيل SPI غلط أو تغذية ضعيفة. تراجع CS و DC و RST، وتتأكد من التغذية، والكابلات تبقى قصيرة.'},
-    {q:'الكلام العربي طالع رموز', a:'مكتبة Adafruit مفيهاش خط عربي. الكلمات على الشاشة بالإنجليزي: SPEED و BATTERY و WAKE UP. العربي محتاج خط مخصص أو صور، وده مرحلة تانية مش دلوقتي.'},
-    {q:'الشاشة بترفرف', a:'بتمسح الشاشة كلها كل مرة. ترسم المناطق اللي اتغيرت بس.'},
-    {q:'الأرقام بتتأخر', a:'التحديث بطيء. تنزل معدل التحديث لـ ١٠ مرات في الثانية وتخلي الرسم الجزئي هو الأساس.'},
-    {q:'اللمس مش مظبوط', a:'لو الشاشة touch، محتاجة معايرة. لو مش مستخدمة، تتعطل خالص وتوفر وقت.'},
-    {q:'الشكل مش باين في الشمس', a:'غطاء ظل وتباين أعلى في الألوان. تجرب في الشمس الحقيقية مش في الأوضة.'}
-  ],
-  coords:[
-    {name:'نوران', id:'nouran', what:'شكل البيانات اللي جاية من الحساسات والإنذار، والكود في نفس ملف yaqiz_dashboard.ino.'},
-    {name:'شمس وبهاء', id:'hanan', what:'حالة السواق وتنبيه WAKE UP في نفس لحظة الإنذار.'},
-    {name:'يوسف', id:'youssef', what:'قاعدة الشاشة ومقاساتها على الشاسيه.'},
-    {name:'شاهندة', id:'shahenda', what:'تغذية ٥ فولت للشاشة من محولات العربية.'}
-  ],
-  nums:[
-    {v:'٣٠٫٧ مللي', l:'رسم الشاشة كامل'},
-    {v:'٣٫٦٤ مللي', l:'تحديث المناطق المتغيرة = أسرع ٨ مرات'},
-    {v:'١٠ مرة/ث', l:'معدل التحديث'},
-    {v:'٢٢ اختبار', l:'كلهم نجحوا'},
-    {v:'١٬٢٣٠ ج', l:'مقايسة الشاشة والتابلوه'}
-  ],
-  warn:'الشاشة نفسها لسه ما وصلتش. الشغل كله اتجرب على المحاكي، وأول تجربة حقيقية هتكون على الشاشة اللي هتيجي.',
-  files:[
-    {n:'shaimaa-dashboard.pdf', d:'تقرير لوحة القيادة · ٨ صفحات'},
-    {n:'كود لوحة القيادة', d:'ملف واحد جاهز يتحط في Arduino IDE'},
-    {n:'شكل الشاشة', d:'صورة من تشغيل الكود نفسه مش رسم'},
-    {n:'مقايسة شيماء', d:'١٬٢٣٠ جنيه'}
-  ]
-},
-{
-  id:'nouran', name:'نوران', letter:'ن', team:'dash',
-  sub:'نوران حسن السيد · فريق التابلوه',
-  one:'الحساسات والمتحكم والإنذار: هي اللي بتقيس السرعة والبطارية وتخلي البازر وموتور الكرسي يشتغلوا في الوقت الصح.',
-  status:'الكود وماكينة الحالات وجدول الأطراف جاهزين ومختبرين (١٧ اختبار). الفاضل القطع الحقيقية والمعايرة على العربية.',
-  tools:['Arduino IDE + Arduino-ESP32 core','ESP32 DevKit 30 أو 38 دبوس','INA226 على I2C + شنت 75mV/100A','حساس Hall A3144 + مقاومة 10 كيلو','MOSFET + دايود 1N4007 + بازر + موتور اهتزاز','Breadboard · Multimeter · محول USB-TTL','Wokwi للمحاكاة'],
-  steps:[
-    {t:'تختار المتحكم وطريقة القياس', d:'ESP32 هو المتحكم (مش أردوينو)، والسرعة من حساس Hall على العجلة، والبطارية من INA226 على I2C.'},
-    {t:'تقرا الجهد والتيار على Breadboard', d:'INA226 على GPIO21 و 22، والسرعة من Hall على GPIO32، والبازر والاهتزاز من GPIO25 و 26. تقرا وتشوف الأرقام معقولة.'},
-    {t:'تعمل مقسم الجهد قبل أي حاجة', d:'البطارية ٤٨ فولت والـ INA226 أقصى جهد ليه ٣٦. مقسم 10 كيلو و 15 كيلو على VBUS لازم يتركب قبل التشغيل وإلا الشريحة بتتحرق.'},
-    {t:'تكلم الراسبيري على UART', d:'UART2 على GPIO16 و 17 بأرضي مشترك. وقبل الـ Pi الحقيقي تبعت الرسائل من محول USB-TTL وتتأكد إن الإنذار والشاشة بيتغيروا.'},
-    {t:'تكتب ماكينة الحالات', d:'DROWSY و NOFACE بيشغلوا البازر والاهتزاز، وOK بيسكتهم بعد تأخير بسيط. ولو الـ Pi سكت، الإنذار يفضل شغال (تايم أوت) عشان السكوت نفسه خطر.'},
-    {t:'تعاير', d:'١٠ نبضات لكل لفة عجلة، والجهد والتيار بمقارنة مع الأفوميتر على حمل معروف زي لمبة.'},
-    {t:'تحسب نسبة الشحن', d:'من جدول جهد البطارية الواحدة وهي مرتاحة: ١٢٫٧ = ١٠٠٪، ١٢٫٤ = ٧٥٪، ١٢٫٢ = ٥٠٪، ١٢٫٠ = ٢٥٪، ١١٫٨ = ٠٪، مع تعويض التيار.'},
-    {t:'تركب وتختبر على العربية', d:'دقة السرعة ونسبة البطارية والإنذار بيشتغل عند DROWSY و NOFACE وبيسكت لما الحالة ترجع OK.'}
-  ],
-  probs:[
-    {q:'السرعة صفر على طول', a:'pull-up ناقص أو المغناطيس بعيد. مقاومة ١٠ كيلو على ٣٫٣ فولت، والمغناطيس على بعد ٣ لـ ٨ مللي من الحساس.'},
-    {q:'التيار بيظهر بالسالب', a:'طرفي الشنت معكوسين. تبدلهم وخلاص.'},
-    {q:'INA226 اتحرق أول ما وصّلته', a:'المقسم ما كانش مركب قبل ٤٨ فولت. المقسم يتركب ويتقاس بالأفوميتر الأول، وبعدها الشريحة.'},
-    {q:'INA219 بيسخن أو بيحرق', a:'موديول INA219 فيه مقاومة شنت داخلية R100، لازم تتشال قبل ما يتركب الشنت الخارجي.'},
-    {q:'السرعة بتقفز أرقام', a:'ارتداد أو تشويش من الموتور. كابل مجدول أو مغطى، وتزوّد قيمة تجاهل الارتداد في الكود.'},
-    {q:'الإنذار واقف شغال ومش بيسكت', a:'الـ Pi سكت أو الرسالة اتقطعت. التايم أوت بيمسك الحالة دي، وتراجع الأرضي المشترك والسيريال.'}
-  ],
-  coords:[
-    {name:'شيماء', id:'shaimaa', what:'شكل البيانات اللي بتتعرض على الشاشة، والكود في نفس ملف yaqiz_dashboard.ino.'},
-    {name:'شمس وبهاء', id:'hanan', what:'رسائل UART: OK و CALIB و DROWSY و NOFACE، وRECAL رايحة من الزرار.'},
-    {name:'محمود أبو السعود', id:'abuelsaoud', what:'معايرة نسبة الشحن من نتايج اختبار التفريغ الحقيقي.'},
-    {name:'شاهندة', id:'shahenda', what:'تغذية ٥ فولت وقطع الطاقة من GPIO27، ومحدش يفعل ENABLE_CUT غير بعد التجربة والعجلات مرفوعة.'},
-    {name:'يوسف', id:'youssef', what:'قاعدة الحساسات ومكان حساس السرعة على العجلة.'}
-  ],
-  nums:[
-    {v:'٤٫٤٧٪', l:'خطأ قياس السرعة'},
-    {v:'١٫٢ ث', l:'إنذار نعسان'},
-    {v:'٠٫٦ ث', l:'إنذار نايم'},
-    {v:'١٧ اختبار', l:'كلهم نجحوا'},
-    {v:'٧٢٢ ج', l:'مقايسة الحساسات والإنذار'},
-    {v:'GPIO 21/22', l:'I2C · GPIO 32 Hall · 16/17 UART · 27 قطع · 25/26 بازر وموتور'}
-  ],
-  warn:'القياسات دي من المحاكي والـ Breadboard. المعايرة الحقيقية بتحصل على العربية بالبطارية الحقيقية.',
-  files:[
-    {n:'nouran-sensors.pdf', d:'تقرير الحساسات والمتحكم والإنذار · ٧ صفحات'},
-    {n:'كود الحساسات والإنذار', d:'الكود كامل جاهز'},
-    {n:'ماكينة الإنذار', d:'صورة للحالات والانتقالات بينها'},
-    {n:'مقايسة نوران', d:'٧٢٢ جنيه'}
-  ]
-},
-{
-  id:'shahenda', name:'شاهندة', letter:'ش', team:'power',
-  sub:'شاهندة محمد صبحي · فريق الكهربا والقدرة',
-  one:'الموتور والكنترولر: الحسابات والمخطط وإعدادات الكنترولر اللي العربية هتمشي بيها.',
-  status:'الحسابات والمخطط وجدول إعدادات الكنترولر وبروتوكول أول تشغيل جاهزين. الفاضل القطع والتركيب والتجربة.',
-  tools:['Python / Google Colab','draw.io أو ورقة A3 للمخطط','BLDC 2000 وات · ٤٨ فولت','كنترولر ٤٨ فولت · ٤٥ لـ ٦٠ أمبير','سلسلة #40 · 12T/60T','Multimeter + كلامب ميتر'],
-  steps:[
-    {t:'تحسب القدرة المطلوبة', d:'power_calc.py: ١٤٥٠ وات على أرض مستوية و ٣٢٠٠ على ميل ٥٪، والتيار ٣٠ أمبير عادي و٦٧ على الميل.'},
-    {t:'تحسب نسبة نقل الحركة مع فتحي', d:'gear.py: من سرعة الموتور وقطر العجلة ٤٠٠ مللي والسرعة المطلوبة. النتيجة ٥:١ بسلسلة #40 وترس 12T على 60T، وده بيدي ٤٥ كم/س عند ٣٠٠٠ لفة.'},
-    {t:'تختار الموتور والكنترولر', d:'BLDC ٢٠٠٠ وات ٤٨ فولت، وكنترولر ٤٨ فولت بحد تيار ٤٥ لـ ٦٠ أمبير فيه عكس وقطع فرامل ومدخل دواسة.'},
-    {t:'ترسم مخطط التوصيل', d:'من البطاريات توالي ← فيوز ← قاطع طوارئ ← مفتاح ← كنترولر ← موتور، ومعاهم الدواسة والعكس وقطع الفرامل ومحولي ٥ و ١٢ فولت.'},
-    {t:'تحدد الكابلات والفيوزات', d:'الفيوز الرئيسي ٨٠ أمبير والسلك ١٦ مم²، وتتفق مع أبو السعود على تقسيم الفيوزات والمحولات عشان ما يتكررش نفس البند مرتين.'},
-    {t:'تكتب جدول إعدادات الكنترولر', d:'حد التيار يبدأ من الأقل ويزيد بالتدريج، مش العكس.'},
-    {t:'تكتب بروتوكول أول تشغيل', d:'عجلات مرفوعة، فيوز ١٠ أمبير، والدواسة بالتدريج مع مراقبة الصوت والحرارة. أي صوت غريب أو سخونية، تقف.'},
-    {t:'تجهز دايرة قطع الطاقة الاختيارية', d:'optocoupler من GPIO27 لمدخل قطع الفرامل. ممنوع توصيل ٣٫٣ فولت من الـ ESP32 على دايرة الدواسة مباشرة.'},
-    {t:'تكتب خطة الاختبار', d:'السرعة القصوى بسواق ٧٥ كجم، وزمن التسارع من صفر لـ ٣٠، وحرارة الموتور والكنترولر بعد ١٠ دقايق، وأقصى ميل العربية بتسلقه.'}
-  ],
-  probs:[
-    {q:'الكنترولر بيقطع عند السحب', a:'حد التيار واطي أو البطارية بتهبط في الجهد. ترفع الحد شوية شوية وتراقب هبوط الجهد.'},
-    {q:'الموتور بيسخن بسرعة', a:'نسبة النقل أو حد التيار مش مناسبة للحمل. تراجع الحساب مع فتحي قبل ما ترفع الحد.'},
-    {q:'الموتور بيلف في العكس', a:'تبدل سلكين من التلاتة فازات وخلاص.'},
-    {q:'الدواسة مش بتعمل حاجة', a:'تراجع ٥ فولت والإشارة والأرضي، وتتأكد إن قطع الفرامل مش مفعّل.'},
-    {q:'الفيوز بيضرب', a:'فيه قصر في دايرة القدرة. تدور على القصر الأول، وممنوع تركيب فيوز أكبر من المخصص.'},
-    {q:'صوت تكتكة في السلسلة', a:'شد السلسلة واتزان التروس. تراجع مع فتحي ومحمود أحمد.'}
-  ],
-  coords:[
-    {name:'فتحي', id:'fathy', what:'نسبة نقل الحركة وقطع الفرامل ومكان البدال.'},
-    {name:'محمود أبو السعود', id:'abuelsaoud', what:'الفيوزات والكابلات ومحولات التغذية عشان مفيش بند يتكرر.'},
-    {name:'يوسف', id:'youssef', what:'قواعد الموتور والكنترولر على الشاسيه.'},
-    {name:'نوران', id:'nouran', what:'دايرة قطع الطاقة من GPIO27 والتغذية ٥ فولت.'}
-  ],
-  nums:[
-    {v:'٢٩٨٤ لفة', l:'عند ٤٥ كم/س'},
-    {v:'٦٫٣٧ نيوتن·م', l:'عزم الموتور'},
-    {v:'٦٫٧٦ ث', l:'من صفر لـ ٣٠ كم/س'},
-    {v:'٥:١', l:'12T/60T سلسلة #40'},
-    {v:'١٤٬١٥٠ ج', l:'مقايسة الموتور والكنترولر (بعد ما اتشالت منها بنود أبو السعود)'},
-    {v:'٨٠ أمبير · ١٦ مم²', l:'الفيوز الرئيسي ومقاس السلك'}
-  ],
-  files:[
-    {n:'تقرير الموتور والكنترولر', d:'مع محولات التغذية'},
-    {n:'رسم تخطيط القدرة A3', d:'المخطط وتوزيع المكونات وجدول الكابلات'},
-    {n:'حسابات الموتور والكنترولر', d:'ملف إكسل بمعادلات حية'},
-    {n:'مقايسة الموتور والكنترولر', d:'محدّثة'}
-  ]
-},
-{
-  id:'abuelsaoud', name:'محمود أبو السعود', letter:'م', team:'power',
-  sub:'محمود أبو السعود عبدالغني · فريق الكهربا والقدرة',
-  one:'البطاريات والحماية: السعة والمدى والفيوزات وصندوق البطاريات اللي كله بيتوقف عليه.',
-  status:'الحسابات وجدول الأحمال ومخطط التوصيل وبروتوكول التفريغ جاهزين. الفاضل البطاريات الحقيقية واختبار التفريغ.',
-  tools:['Python / Google Colab','جوجل شيت لجدول الأحمال','Fritzing أو KiCad أو ورقة A3','٤ بطاريات Gel ١٢ فولت','فيوز ٨٠ أمبير + قاطع طوارئ ٤٨ فولت DC','كابل ١٦ مم² + أطراف وأغطية'],
-  steps:[
-    {t:'يحسب السعة المطلوبة', d:'power_calc.py: من المسافة وسحب الموتور وجهد ٤٨. مثال: ١٦ أمبير ساعة لمدى ١٠ كم.'},
-    {t:'يعمل جدول أحمال', d:'كل حاجة بتسحب: الموتور والكنترولر والراسبيري والشاشة والإنذار والإضاءة، سحب كل واحد بالساعة عشان يعرف السحب الكلي وزمن التشغيل.'},
-    {t:'يختار البطاريات', d:'٤ بطاريات Gel ١٢ فولت متطابقة النوع والسعة والعمر من ٣٠ لـ ٣٨ أمبير ساعة. مش ينفع يخلط قديم بجديد.'},
-    {t:'يحدد الحماية', d:'فيوز رئيسي ٨٠ أمبير، قاطع طوارئ مصنف ٤٨ فولت DC، مفتاح تشغيل، وفيوزات فروع. وقايمة مشتريات بالأسعار والمقاسات.'},
-    {t:'يرسم المخطط', d:'البطاريات على التوالي، بلوك موجب وبلوك أرضي، أغطية أطراف، وكل سلك متسمي. ويتفق مع يوسف على مكان الصندوق بدري عشان المقاسات.'},
-    {t:'يحسب الكابل وهبوط الجهد', d:'١٦ مم² ويحسب الهبوط على طول الكابل، لأن الهبوط بيوصل للكنترولر كأن البطارية فاضية.'},
-    {t:'يكتب بروتوكول اختبار التفريغ', d:'حمل ثابت، قياس كل دقيقة، تسجيل في CSV لحد ٤٢ فولت. ممنوع ينزل تحت ٤٢.'},
-    {t:'يكتب إجراءات السلامة', d:'قفاز ونضارة ومكان جيد التهوية، فصل القاطع قبل أي شغل، وممنوع تركيب فيوز أكبر من المخصص.'}
-  ],
-  probs:[
-    {q:'البطارية بتسخن أو بتت sulfated', a:'شاحن غلط أو تفريغ عميق. متسبش البطارية تحت ٤٢ فولت ولا مرة.'},
-    {q:'بطارية بتخلص قبل التانية', a:'الأربعة مش متطابقين. نفس الماركة والسعة والعمر، ويقيس كل واحدة على حدة.'},
-    {q:'الفيوز بيضرب على طول', a:'فيه قصر. يدور عليه، وممنوع يكبّر الفيوز عشان يمشي الحال.'},
-    {q:'هبوط جهد كبير والكنترولر بيقطع', a:'كابل طويل أو رفيع. يقصّر المسافة ويزود المقطع ويشد الأطراف كويس.'},
-    {q:'الصندوق مش داخل مكانه', a:'المقاسات اتحسبت متأخر. يتفق مع يوسف من أول أسبوع.'},
-    {q:'قاطع الطوارئ بيسيح', a:'مصنف AC مش DC. لازم يكون مصنف ٤٨ فولت DC.'}
-  ],
-  coords:[
-    {name:'شاهندة', id:'shahenda', what:'تقسيم الفيوزات والمحولات، والفيوز الرئيسي والكابل ١٦ مم².'},
-    {name:'يوسف', id:'youssef', what:'مكان صندوق البطاريات ومقاساته على الشاسيه.'},
-    {name:'نوران', id:'nouran', what:'معايرة نسبة الشحن من نتايج التفريغ الحقيقية.'},
-    {name:'محمود أحمد', id:'mahmoudahmed', what:'مسار أسلاك الإضاءة لحد لوحة التوزيع.'}
-  ],
-  nums:[
-    {v:'٤٨ فولت · ٣٨ أمبير ساعة', l:'٤ بطاريات Gel ١٢ فولت على التوالي'},
-    {v:'٣٥٫٦ كم', l:'المدى على ٤٥ كم/س'},
-    {v:'٦١ كم', l:'المدى على ٣٠ كم/س'},
-    {v:'٤٢ فولت', l:'أقل جهد مسموح، ممنوع تنزل تحته'},
-    {v:'١٨٬١٠٠ ج', l:'مقايسة البطارية والحماية (البطاريات لوحدها ~١١٬٨٠٠)'}
-  ],
-  files:[
-    {n:'تقرير البطارية والحماية', d:'مع رسم صندوق البطاريات'},
-    {n:'رسم صندوق البطاريات والحماية', d:'A3 بالمقاسات'},
-    {n:'حسابات ومقايسة البطارية', d:'إكسل بمعادلات حية'},
-    {n:'battery.py', d:'سكريبت المدى بيرسم ٤ رسومات ويطلع تقرير عربي'}
-  ]
-},
-{
-  id:'youssef', name:'يوسف', letter:'ي', team:'mech',
-  sub:'يوسف هاني أحمد · فريق الميكانيكا',
-  one:'الشاسيه: كل حاجة بتركب عليه، من البطاريات للموتور للشاشة للكاميرا.',
-  status:'التصميم والرسومات والمقايسة جاهزين، والرسومات اتصلحت بعد مراجعة خمس غلطات. الفاضل الحديد والورشة.',
-  tools:['SolidWorks (رخصة طلبة)','Simulation للإجهادات','Excel للقايمة والمقايسة','مواسير St37','ورشة قص ولحام'],
-  steps:[
-    {t:'ينزل سوليدوركس ويجهز الرخصة', d:'من صفحة الطلبة على solidworks.com وبكارت الكلية.'},
-    {t:'يرسم الشاسيه كامل', d:'بأبعاد العربية ووضعية قعدة السواق، ويحدد مكان البطاريات الأربعة والموتور والكنترولر والمحولات والكرسي.'},
-    {t:'يوزع الأحمال', d:'الوزن الكلي ٢٠٠ كجم موزعة على القوايم، وحمل كل وصلة على حدة.'},
-    {t:'يعمل Simulation', d:'يشوف الأماكن اللي فوق الحد ويقويها من دلوقتي مش بعد اللحام.'},
-    {t:'يختار المقاطع', d:'٤٠×٤٠×٢ ستي ٣٧ بعد تحليل ٤ مقاطع. ٣٠×٣٠ بيرسب بمعامل أمان ١٫٣.'},
-    {t:'يطلع رسومات تصنيع PDF', d:'كل مقاس وزاوية ورقم ماسورة. ويراجع رقم اللوحة والقطر قبل ما الورشة تقص.'},
-    {t:'ياخد تسعيرة من ورشتين', d:'على الرسومات دي قبل أي قص.'},
-    {t:'يعمل جدول فحص بعد كل لحام', d:'الاستقامة والزوايا، عشان أي عوجة تتظبط وهي سخنة.'},
-    {t:'يجهز قواعد الشاشة والكاميرا والحساس', d:'بمقاساتها، لأن شيماء وبهاء ونوران مستنيينها.'}
-  ],
-  probs:[
-    {q:'الورشة بتنفذ على رسمة قديمة', a:'رقم اللوحة والتاريخ على كل رسمة، ومراجعة القطر والطول قبل القص.'},
-    {q:'الشاسيه اتلوى بعد اللحام', a:'لحام على جيج وفحص الأقطار المتقابلة بعد كل مرحلة، والتصحيح وهو سخن.'},
-    {q:'خروم مش متطابقة', a:'يتعمل الخرم بعد التجميع مش قبله، أو بمثقاب مغناطيسي على مكانه.'},
-    {q:'شروخ عند الوصلات', a:'جسات (gussets) عند الزوايا اللي فيها حمل متغير.'},
-    {q:'الكاوتش الخلفي مرسوم ٢٨٠ مش ٤٠٦', a:'كانت واحدة من خمس غلطات اتصلحت. أي ارتفاع في الشاسيه بيتحسب على ٤٠٦.'},
-    {q:'صندوق البطارية مش داخل', a:'المقاسات تتاخد من أبو السعود من أول أسبوع مش في الآخر.'}
-  ],
-  coords:[
-    {name:'فتحي', id:'fathy', what:'قواعد الكرسي والفرامل وحامل موتور الاهتزاز.'},
-    {name:'محمود أحمد', id:'mahmoudahmed', what:'المحور الخلفي والتوجيه وقواعد العجل.'},
-    {name:'محمود أبو السعود', id:'abuelsaoud', what:'مكان ومقاسات صندوق البطاريات.'},
-    {name:'شيماء', id:'shaimaa', what:'قاعدة الشاشة.'},
-    {name:'بهاء', id:'bahaa', what:'حامل الكاميرا.'},
-    {name:'نوران', id:'nouran', what:'قاعدة حساس السرعة.'}
-  ],
-  nums:[
-    {v:'٤٠×٤٠×٢', l:'ماسورة St37 المختارة'},
-    {v:'٢٫٤٢', l:'معامل الأمان عند ٢٫٥ جي'},
-    {v:'٢٫٣٤ مللي', l:'الترخيم من حد ٥ مللي'},
-    {v:'٢٠٠ كجم', l:'الوزن الكلي المفترض'},
-    {v:'٦٬٧٧٠ ج', l:'مقايسة الشاسيه'}
-  ],
-  files:[
-    {n:'تقرير الشاسيه', d:'مع رسم الشاسيه'},
-    {n:'رسم الشاسيه', d:'بعد تصحيح ترقيم اللوحة'},
-    {n:'حسابات ومقايسة الشاسيه', d:'إكسل بمعادلات حية'}
-  ]
-},
-{
-  id:'fathy', name:'فتحي', letter:'ف', team:'mech',
-  sub:'فتحي توفيق عبدالله · فريق الميكانيكا',
-  one:'الفرامل والكرسي ونقل الحركة: العربية تقف، والسواق يقعد في مكان صح ويحس بالاهتزاز.',
-  status:'الحسابات وتصميم الكرسي والرسمة والمقايسة جاهزين. الفاضل قطع الفرامل والتركيب والتجربة.',
-  tools:['Python / Google Colab','SolidWorks','ديسك أو درام (حسب الحساب)','حزام أمان + قاعدة كرسي','موتور اهتزاز وحامله'],
-  steps:[
-    {t:'يحسب مسافة التوقف', d:'brake.py: وزن ٢٠٠ كجم، سرعة ٤٥ كم/س، ومعامل احتكاك واقعي مش مثالي.'},
-    {t:'يحسب نسبة التخفيض مع شاهندة', d:'gear.py من سرعة الموتور تحت الحمل وقطر عجلة ٠٫٤٠ م.'},
-    {t:'يقرر ديسك ولا درام', d:'من ناتج الحساب، ويكتب قايمة قطع الفرامل بالماركة والمقاس.'},
-    {t:'يصمم الكرسي', d:'وضعية السواق وارتفاعه ونوع الحزام، ويرسم قاعدة الكرسي اللي بتتحمل ١٢٠ كيلو.'},
-    {t:'يحدد مكان البدالات', d:'بدال الفرامل والبنزين ومفتاح قطع الفرامل، ويتفق مع شاهندة على التوصيل.'},
-    {t:'يجهز حامل موتور الاهتزاز', d:'متثبت على الهيكل مباشرة عشان الاهتزاز يوصل للسواق. لو ركبه على الفوم، الاهتزاز بيضيع.'},
-    {t:'يعمل جدول اختبار التوقف', d:'سرعات تدريجية لحد ٤٥، والمسافة المقاسة جنب المحسوبة.'},
-    {t:'يكتب خطوات تفريغ الهوا والفحص', d:'قبل أول تجربة، كل مرة.'}
-  ],
-  probs:[
-    {q:'البدال طري ومش ماسك', a:'هوا في الدايرة. تفريغ هوا من جديد.'},
-    {q:'الفرامل بتشد في ناحية', a:'ضبط ناحية واحدة أو زيت على الديسك. تنظيف وضبط.'},
-    {q:'مسافة التوقف طويلة', a:'٢١٫٣ متر على الخلفي لوحده مش أمان لعربية فيها كاميرا وحساسات. التوصية تضيف فرامل قدام بـ٨٠٠ جنيه.'},
-    {q:'الاهتزاز ضعيف على الكرسي', a:'الموتور مركب على فوم أو على حاجة سايبة. يتركب على الهيكل مباشرة أو على قاعدة الكرسي المعدن.'},
-    {q:'قاعدة الكرسي بتشرخ', a:'جسات وتقوية عند الوصلات، ومراجعة اللحام.'},
-    {q:'الحزام مش ثابت', a:'نقاط تثبيت الحزام على المعدن مش على القماش، وبمقاس الحزام الصح.'}
-  ],
-  coords:[
-    {name:'شاهندة', id:'shahenda', what:'نسبة نقل الحركة ومفتاح قطع الفرامل.'},
-    {name:'يوسف', id:'youssef', what:'قواعد الكرسي والفرامل على الشاسيه.'},
-    {name:'نوران', id:'nouran', what:'توصيل موتور الاهتزاز وتشغيله من الـ ESP32.'}
-  ],
-  nums:[
-    {v:'٢١٫٣ م', l:'مسافة التوقف من ٤٥ كم/س بالخلفي لوحده'},
-    {v:'١٢٠ كجم', l:'الكرسي بيستحملها مع الحزام'},
-    {v:'٣٫٥', l:'معامل أمان الهيكل'},
-    {v:'+٨٠٠ ج', l:'فرامل قدام (توصية)'},
-    {v:'٤٬٥٤٠ ج', l:'مقايسة الفرامل والكرسي'}
-  ],
-  files:[
-    {n:'تقرير الفرامل والكرسي', d:'مع نقل الحركة والرسم'},
-    {n:'رسم الفرامل ونقل الحركة', d:'PDF'},
-    {n:'حسابات ومقايسة الفرامل', d:'إكسل بمعادلات حية'}
-  ]
-},
-{
-  id:'mahmoudahmed', name:'محمود أحمد', letter:'م', team:'mech',
-  sub:'محمود أحمد عبدالرحمن · فريق الميكانيكا',
-  one:'العجل والتوجيه والإضاءة: العربية تمشي في خط مستقيم، وتلف بأكرمان صح، وتنور.',
-  status:'تصميم العجل والتوجيه والرسمة والحسابات جاهزين. الفاضل الشراء والتركيب والتجربة.',
-  tools:['SolidWorks','Python للحسابات','كاوتش 400-8 · جنوط','رولمان 6205 · محور ٢٥ مم','رف توجيه جاهز أو ورشة','كشافات LED ١٢ فولت'],
-  steps:[
-    {t:'يختار العجل', d:'قطر خارجي ٤٠٦ مللي (400-8)، وكاوتش يستحمل ٢٠٠ كجم، ويكتب المقاس بالظبط.'},
-    {t:'يحسب الأحمال على العجلة', d:'٤٩٠ نيوتن ساكن و١٤٧٢ عند ٣ جي، ويختار الرولمان 6205 على المحور ٢٥ مم.'},
-    {t:'يصمم التوجيه بأكرمان', d:'الزاوية الداخلية ٢٨ والخارجية ٢٠٫٨، وذراع التوجيه ٢٠٫٦ سم لأن الذراعين بيشاورا على منتصف المحور الخلفي.'},
-    {t:'يحسب نصف قطر اللف', d:'٤٫٥ متر للعجلة الأمامية الخارجية، و٤٫٦ لأقصى ركن ممسوح في الهيكل، وده الرقم اللي يهم لو بيركن جنب حيطة.'},
-    {t:'يحدد الإضاءة', d:'كشاف أمامي LED ١٢ فولت من ١٠ لـ ٢٠ وات، ونور خلفي وعاكس، ويحسب شدة الإضاءة والمسافة المطلوبة.'},
-    {t:'يرسم مسار الأسلاك', d:'من الفوانيس لحد لوحة التوزيع، ويسلمه لمحمود أبو السعود.'},
-    {t:'يجهز مكان المغناطيس والحساس', d:'فجوة ٣ لـ ٨ مللي مع نوران، على العجلة.'},
-    {t:'يضبط الاستقامة ويختبر التوجيه', d:'لفة كاملة يمين وشمال، ويقيس زوايا العجل.'},
-    {t:'ياخد تسعيرة', d:'على العجل والمحاور والرف قبل الشراء.'}
-  ],
-  probs:[
-    {q:'الدركسون فيه بوش والعربية مش ثابتة', a:'رف التوجيه. الجاهز بـ١٥٠٠ تقديري، والورشة توفر حوالي ١٠٠٠ بس خلوصها أقل دقة. التوصية الجاهز.'},
-    {q:'العجل بيحك في الهيكل عند اللف الكامل', a:'راجع نصف قطر اللف الممسوح ٤٫٦ م مقابل عرض الهيكل قبل اللحام.'},
-    {q:'صوت من الرولمان', a:'ضبط التحميل المسبق (preload) والتركيب الصح.'},
-    {q:'الكشاف ضعيف', a:'هبوط جهد في السلك. مقطع أكبر ومسار أقصر.'},
-    {q:'حساس السرعة مش بيقرا', a:'الفجوة أكبر من ٨ مللي أو المغناطيس مش مثبت. يتظبط مع نوران.'}
-  ],
-  coords:[
-    {name:'نوران', id:'nouran', what:'مكان المغناطيس وحساس السرعة والفجوة.'},
-    {name:'محمود أبو السعود', id:'abuelsaoud', what:'مسار أسلاك الإضاءة ولوحة التوزيع.'},
-    {name:'يوسف', id:'youssef', what:'قواعد المحور والتوجيه على الشاسيه.'},
-    {name:'فتحي', id:'fathy', what:'ارتفاع العربية ونسبة نقل الحركة على نفس العجل.'}
-  ],
-  nums:[
-    {v:'٤٠٦ مللي', l:'قطر العجل 400-8'},
-    {v:'٦٫١', l:'معامل أمان المحور ٢٥ مم (٥٧٫٥ من ٣٥٠ ميجا)'},
-    {v:'٢٨٬٤١٢ ساعة', l:'عمر رولمان 6205'},
-    {v:'٢٨° / ٢٠٫٨°', l:'أكرمان: داخلية / خارجية'},
-    {v:'٢٦ نيوتن', l:'قوة اليد على الطارة بنسبة ٦:١'},
-    {v:'١٢٬٧٦٢ ج', l:'مقايسة العجل والتوجيه'}
-  ],
-  files:[
-    {n:'تقرير العجل والتوجيه', d:'٥ صفحات + رسم A3 للمحور والتوجيه ومقطع الصرة'},
-    {n:'رسم العجل والتوجيه', d:'تخطيط المحور وأكرمان وحامل الكشاف'},
-    {n:'حسابات ومقايسة العجل والتوجيه', d:'إكسل بمعادلات حية'}
-  ]
-}
-];
-(function(){
-  const $ = (s,r)=> (r||document).querySelector(s);
-  const grid = $('#grid'), filters = $('#filters'), ov = $('#ov'), panel = $('#panel');
-  const tabsEl = $('#tabs'), bodyEl = $('#pBody');
-  const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  let current = -1, filter = 'all';
-
-  const TABS = [
-    {id:'work', label:'شغله خطوة بخطوة'},
-    {id:'prob', label:'لو حصلت مشكلة'},
-    {id:'coord', label:'بيتنسق مع مين'},
-    {id:'nums', label:'أرقامه وملفاته'}
-  ];
-
-  /* ---------- cards ---------- */
-  function cardHTML(m, i){
-    const t = TEAMS[m.team];
-    return `<button class="card" data-id="${m.id}" style="--c:${t.c}" aria-label="افتح صفحة ${esc(m.name)}">
-      <span class="no">${String(i+1).padStart(2,'0')}</span>
-      <span class="top">
-        <span class="av" aria-hidden="true">${esc(m.letter)}</span>
-        <span style="min-width:0">
-          <h3>${esc(m.name)}</h3>
-          <span style="display:block;font-size:.7rem;color:${t.c};margin-top:2px">${esc(t.label)}</span>
-        </span>
-      </span>
-      <span class="role">${esc(m.one)}</span>
-      <span class="meta">
-        <span class="badge">${m.steps.length} خطوة</span>
-        <span class="badge">${m.probs.length} مشكلة وحل</span>
-        <span class="open">افتح صفحته
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
-        </span>
-      </span>
-    </button>`;
-  }
-
-  function renderGrid(){
-    const list = MEMBERS.filter(m => filter==='all' || m.team===filter);
-    grid.innerHTML = list.map((m)=> cardHTML(m, MEMBERS.indexOf(m))).join('');
-  }
-
-  function renderFilters(){
-    const items = [{k:'all', l:'الكل · ٩'}].concat(Object.keys(TEAMS).map(k=>({k, l:TEAMS[k].label})));
-    filters.innerHTML = items.map(it=>`<button class="chip${it.k===filter?' on':''}" data-f="${it.k}" aria-pressed="${it.k===filter}">${esc(it.l)}</button>`).join('');
-  }
-
-  /* ---------- overlay ---------- */
-  function paneWork(m){
-    return `<div class="h"><b>${esc(m.name)}</b> بيعمل إيه بالظبط</div>
-      <div class="status" style="--c:${TEAMS[m.team].c}"><b>حالته دلوقتي:</b> ${esc(m.status)}</div>
-      <div class="h">البرامج والأدوات</div>
-      <ul class="plain">${m.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
-      <div class="h">الخطوات بالترتيب</div>
-      <ol class="steps">${m.steps.map(s=>`<li><b>${esc(s.t)}</b> ${esc(s.d)}</li>`).join('')}</ol>
-      ${m.warn?`<div class="prob" style="margin-top:18px"><b>خد بالك</b><span>${esc(m.warn)}</span></div>`:''}`;
-  }
-  function paneProb(m){
-    return `<div class="h">لو حصلت مشكلة، يعمل إيه</div>
-      <div class="probs">${m.probs.map(p=>`<div class="prob"><b>${esc(p.q)}</b><span>${esc(p.a)}</span></div>`).join('')}</div>
-      <div class="h">قاعدة عامة</div>
-      <ul class="plain">
-        <li><b>متعملش حاجة على حساب حاجة تانية:</b> أي تغيير في التوصيل أو الأرقام يتقال لصاحب الجزء التاني قبل التنفيذ.</li>
-        <li><b>صوّر الغلط:</b> رسالة فيها صورة وسطرين بتوفر نص ساعة كلام.</li>
-        <li><b>السلامة الأول:</b> أي شغل على ٤٨ فولت أو موتور، والعجلات مرفوعة والقاطع مفصول.</li>
-      </ul>`;
-  }
-  function paneCoord(m){
-    const rows = m.coords.map(c=>{
-      const target = c.id ? MEMBERS.find(x=>x.id===c.id) : null;
-      const nm = target
-        ? `<span class="nm" role="button" tabindex="0" data-goto="${target.id}" title="افتح صفحة ${esc(target.name)}">${esc(c.name)}</span>`
-        : `<span class="nm" style="cursor:default;border:0">${esc(c.name)}</span>`;
-      return `<div class="co">${nm}<span>${esc(c.what)}</span></div>`;
-    }).join('');
-    return `<div class="h">بيتنسق مع مين وفي إيه</div>
-      <div class="coords">${rows}</div>
-      <div class="h">إزاي التنسيق بيحصل</div>
-      <ul class="plain">
-        <li>أي حاجة بتتسلم من حد لحد بتتكتب: المقاس، أو شكل البيانات، أو رقم البند، مش كلام في الشات.</li>
-        <li>اللي بياخد حاجة يرد باستلام وتأكيد إنها مناسبة لشغله، مش يسكت.</li>
-        <li>لو فيه تعارض، بيتحل قبل التنفيذ وبحضور قائد الفريق.</li>
-      </ul>`;
-  }
-  function paneNums(m){
-    return `<div class="h">الأرقام اللي اتفقنا عليها</div>
-      <div class="nums">${m.nums.map(n=>`<div class="num"><b>${esc(n.v)}</b><small>${esc(n.l)}</small></div>`).join('')}</div>
-      <div class="h">اللي اتسلم في ملفاته</div>
-      <div class="files">${m.files.map(f=>`<div class="file"><b>${esc(f.n)}</b><span>${esc(f.d)}</span></div>`).join('')}</div>`;
-  }
-
-  function buildPanes(m){
-    const map = {work:paneWork, prob:paneProb, coord:paneCoord, nums:paneNums};
-    tabsEl.innerHTML = TABS.map((t,i)=>`<button class="tab${i===0?' on':''}" role="tab" data-tab="${t.id}" aria-selected="${i===0}">${esc(t.label)}</button>`).join('');
-    bodyEl.innerHTML = TABS.map((t,i)=>`<section class="pane${i===0?' on':''}" data-pane="${t.id}" role="tabpanel">${map[t.id](m)}</section>`).join('');
-    tabsEl.querySelectorAll('.tab').forEach(b=>{
-      b.addEventListener('click', ()=>{
-        tabsEl.querySelectorAll('.tab').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-selected','false');});
-        b.classList.add('on'); b.setAttribute('aria-selected','true');
-        bodyEl.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on', p.dataset.pane===b.dataset.tab));
-        bodyEl.scrollTop = 0;
-      });
-    });
-  }
-
-  function openMember(id, push){
-    const i = MEMBERS.findIndex(m=>m.id===id);
-    if(i<0) return;
-    current = i;
-    const m = MEMBERS[i], t = TEAMS[m.team];
-    panel.style.setProperty('--c', t.c);
-    $('#ovAv').textContent = m.letter;
-    $('#ovTitle').textContent = m.name;
-    $('#ovSub').textContent = m.sub;
-    $('#ovOne').textContent = m.one;
-    $('#ovWho').innerHTML = `عضو ${i+1} من ${MEMBERS.length} · ${esc(t.label)}`;
-    const prev = MEMBERS[(i-1+MEMBERS.length)%MEMBERS.length];
-    const next = MEMBERS[(i+1)%MEMBERS.length];
-    $('#prevName').textContent = prev.name;
-    $('#nextName').textContent = next.name;
-    buildPanes(m);
-    bodyEl.scrollTop = 0;
-    ov.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    if(push !== false) history.replaceState(null,'','#'+m.id);
-    setTimeout(()=>$('#ovX').focus(), 60);
-  }
-
-  function closeOv(){
-    ov.classList.remove('open');
-    document.body.style.overflow = '';
-    current = -1;
-    history.replaceState(null,'', location.pathname + location.search);
-    const back = grid.querySelector('.card:focus') || $('#team');
-    if(back && back.focus) back.focus({preventScroll:true});
-  }
-
-  /* ---------- events ---------- */
-  document.addEventListener('click', (e)=>{
-    const card = e.target.closest('.card');
-    if(card){ openMember(card.dataset.id); return; }
-    const chip = e.target.closest('.chip');
-    if(chip){ filter = chip.dataset.f; renderFilters(); renderGrid(); return; }
-    const go = e.target.closest('[data-goto]');
-    if(go){ openMember(go.dataset.goto); return; }
-    if(e.target.closest('#ovX')){ closeOv(); return; }
-    if(e.target === ov){ closeOv(); return; }
-  });
-  document.addEventListener('keydown', (e)=>{
-    if(e.key === 'Escape' && ov.classList.contains('open')){ closeOv(); return; }
-    if(!ov.classList.contains('open')) return;
-    const go = e.target.closest && e.target.closest('[data-goto]');
-    if(go && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openMember(go.dataset.goto); return; }
-    if(e.key === 'ArrowLeft' && current>=0){ openMember(MEMBERS[(current+1)%MEMBERS.length].id); }
-    if(e.key === 'ArrowRight' && current>=0){ openMember(MEMBERS[(current-1+MEMBERS.length)%MEMBERS.length].id); }
-  });
-  function toast(msg){
-    const t = $('#toast');
-    t.textContent = msg;
-    t.classList.add('on');
-    clearTimeout(toast._t);
-    toast._t = setTimeout(()=> t.classList.remove('on'), 2200);
-  }
-  $('#copyBtn').addEventListener('click', async ()=>{
-    const url = location.href;
-    try{
-      await navigator.clipboard.writeText(url);
-      toast('اللينك اتنسخ، ابعتهوله');
-    }catch(err){
-      const ta = document.createElement('textarea');
-      ta.value = url; ta.style.position='fixed'; ta.style.opacity='0';
-      document.body.appendChild(ta); ta.select();
-      try{ document.execCommand('copy'); toast('اللينك اتنسخ، ابعتهوله'); }
-      catch(e2){ toast('انسخ اللينك من فوق: ' + url); }
-      ta.remove();
-    }
-  });
-  $('#prevBtn').addEventListener('click', ()=> openMember(MEMBERS[(current-1+MEMBERS.length)%MEMBERS.length].id));
-  $('#nextBtn').addEventListener('click', ()=> openMember(MEMBERS[(current+1)%MEMBERS.length].id));
-  window.addEventListener('hashchange', ()=>{
-    const id = location.hash.replace('#','');
-    if(id && MEMBERS.some(m=>m.id===id)) openMember(id, false);
-  });
-
-  /* ---------- boot ---------- */
-  renderFilters(); renderGrid();
-  const bar = $('#bar');
-  addEventListener('scroll', ()=> bar.classList.toggle('stuck', scrollY > 12), {passive:true});
-  window.addEventListener('load', ()=>{
-    setTimeout(()=>{ $('#loader').classList.add('done'); }, 550);
-    const id = location.hash.replace('#','');
-    if(id && MEMBERS.some(m=>m.id===id)) setTimeout(()=>openMember(id, false), 300);
-  });
-  // safety: never leave the loader stuck
-  setTimeout(()=> $('#loader').classList.add('done'), 2600);
-})();
-</script>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
